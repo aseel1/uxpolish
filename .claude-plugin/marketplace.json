@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "uxproof",
-      "description": "Research-backed UX and UI rules for designing, building and reviewing screens in any web or mobile product: a skill, a usability-review agent and a /ux-review command",
+      "description": "Research-checked UX and UI rules for building and reviewing web and mobile screens: buttons, forms, validation, loading and empty states, confirmations, prices and checkout, navigation, contrast, RTL and mobile. Includes a read-only usability reviewer agent and a /ux-review command.",
       "source": "./",
       "author": {
         "name": "Aseel Shaheen"

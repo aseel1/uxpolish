@@ -1,22 +1,31 @@
 {
   "name": "uxproof",
   "displayName": "UXProof",
-  "description": "Research-backed UX and UI rules for designing, building and reviewing screens in any web or mobile product: a skill, a usability-review agent and a /ux-review command",
-  "version": "1.0.0",
+  "description": "Research-checked UX and UI rules for building and reviewing web and mobile screens: buttons, forms, validation, loading and empty states, confirmations, prices and checkout, navigation, contrast, RTL and mobile. Includes a read-only usability reviewer agent and a /ux-review command.",
+  "version": "1.0.1",
   "author": {
     "name": "Aseel Shaheen"
   },
+  "homepage": "https://github.com/aseel1/uxproof",
+  "repository": "https://github.com/aseel1/uxproof",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "ux",
     "ui",
     "usability",
+    "ux-review",
+    "design-review",
     "accessibility",
+    "wcag",
     "forms",
+    "validation",
+    "checkout",
     "e-commerce",
+    "empty-states",
+    "microcopy",
     "rtl",
-    "design-review"
-  ],
-  "homepage": "https://github.com/aseel1/uxproof",
-  "repository": "https://github.com/aseel1/uxproof"
+    "mobile",
+    "frontend"
+  ]
 }

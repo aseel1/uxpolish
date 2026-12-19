@@ -1,56 +1,93 @@
-# UXProof — a Claude Code plugin
+<p align="center"><img src=".claude-plugin/icon.png" alt="UXProof icon" width="120"></p>
 
-Research-backed UX and UI rules for designing, building and reviewing screens in **any** web or mobile project.
+# UXProof
+
+**Research-checked UX and UI rules for Claude Code.** UXProof makes Claude build screens that real users can finish:
+clear buttons, honest totals, forms that don't punish mistakes, loading and empty states that make sense, and safe
+confirmations. It also gives you a reviewer that reads your code and lists what a user would stumble on, with the
+exact file, line and fix.
+
+Built for people who build websites and apps with AI: freelancers, agencies, e-commerce teams and solo builders who
+want the result to feel polished, not just work.
+
+## What you get
 
 | Part | What it does |
 | --- | --- |
-| `skills/ux-guidelines/SKILL.md` | The rules Claude follows while building or reviewing UI: buttons, states, forms, validation, confirmations, lists, numbers and totals, flows and checkout, navigation, color and layout, motion, wording, RTL, mobile, e-commerce. Loads automatically when the task is about UI. |
-| `skills/ux-guidelines/references/` | One chapter per theme (19), with every rule's reasoning, an independent research verdict with sources (NN/g, Baymard, WCAG, Apple, Material…), exceptions and how to check it. |
-| `agents/ux-reviewer.md` | A read-only reviewer agent: reports what a user would stumble on, with rule id, file and line, and the fix. |
-| `commands/ux-review.md` | `/ux-review [path]` — runs the reviewer on a screen, or on your current changes. |
+| **UX guidelines skill** | About 240 rules Claude follows while it builds or edits UI: button hierarchy and labels, busy and disabled states, loading, empty and error states, success feedback and undo, forms and validation, confirmations and destructive actions, lists, tables, cards, prices and totals, checkout and multi-step flows, navigation and search, colour and contrast, spacing, motion, microcopy, right-to-left (RTL) languages, touch targets and mobile. It loads automatically when a task is about UI. |
+| **19 reference chapters** | Each rule's reasoning, a research verdict with sources (NN/g, Baymard, WCAG 2.2, GOV.UK, Apple, Material…), its exceptions, and how to check it. |
+| **`ux-reviewer` agent** | A read-only usability reviewer. It reports each finding with a rule id, `file:line`, what the user experiences, the fix, and whether it belongs in this screen or in your shared components. |
+| **`/uxproof:ux-review` command** | Runs the reviewer on a screen, a folder, or your current changes. |
 
-The rules rank **below** your project's own rules (`CLAUDE.md`, `AGENTS.md`, its skills), its design system and any
-approved design, so the plugin never fights a project's decisions.
+## Install
 
-## Install (Claude Code)
-
-In Claude Code, run these two commands:
+In Claude Code, run:
 
 ```
 /plugin marketplace add aseel1/uxproof
 /plugin install uxproof@uxproof
 ```
 
-Then restart Claude Code (or open a new session). Check with `/plugin` that `uxproof` is enabled.
+Or from your terminal:
 
-To get a newer version later: `/plugin marketplace update uxproof`, then `/plugin update uxproof@uxproof`.
+```
+claude plugin marketplace add aseel1/uxproof
+claude plugin install uxproof@uxproof
+```
 
-### Without the plugin system
-
-Copy the folders by hand instead:
-
-| Where | Copy | Effect |
-| --- | --- | --- |
-| `%USERPROFILE%\.claude\skills\ux-guidelines\` | the `skills/ux-guidelines` folder | the skill in every project on this machine |
-| `%USERPROFILE%\.claude\agents\` | `agents/ux-reviewer.md` | the reviewer agent everywhere |
-| `<project>\.claude\skills\ux-guidelines\` | the `skills/ux-guidelines` folder | only that project (commit it to share with the team) |
+Start a new Claude Code session afterwards. To get updates later, run `claude plugin update uxproof@uxproof`.
 
 ## Use
 
-- **Building:** just work. When the task touches UI (a form, a list, a dialog, a checkout, button text), Claude loads
-  the skill and follows it.
-- **Reviewing:** `/ux-review src/app/checkout` — or `/ux-review` with no argument to review the changed files. Or ask:
-  "use the ux-reviewer agent on the settings page".
-- **Why a rule exists:** follow its id (for example `SAF-01`) to the chapter in `references/`.
+- **While building:** just work as usual. When a task touches UI (a form, a list, a dialog, a checkout, button text),
+  Claude loads the rules and follows them.
+- **To review a screen:** `/uxproof:ux-review src/app/checkout`, or `/uxproof:ux-review` with nothing after it to
+  review the files you changed. You can also ask: "use the ux-reviewer agent on the settings page".
+- **To see why a rule exists:** look up its id (for example `SAF-01`) in the matching chapter under
+  `skills/ux-guidelines/references/`.
 
-A good first step in a new project: tell Claude the project's design system / component library, so it knows which
-fixes belong in shared components (the reviewer marks those as `shared`).
+Tip: in a new project, first tell Claude which design system or component library you use, so it knows which fixes
+belong in shared components.
+
+Example prompts:
+
+- "Build a checkout page for this cart."
+- "Review the signup form for usability problems."
+- "Our delete button has no confirmation. Fix it the right way."
+- "Check this dashboard for contrast and empty states."
+
+## Your project's rules come first
+
+UXProof ranks **below** your project's own instructions (`CLAUDE.md`, `AGENTS.md`, your own skills), your design
+system and any approved design. It never fights decisions your team already made. Rules that start with **Prefer**
+are suggestions, not defects.
 
 ## How the rules were checked
 
 Most rules were checked against primary research (NN/g, Baymard, WCAG, GOV.UK, Apple, Material…) and against a real
 production codebase. Not every rule is equally proven, and a few (mostly design-process advice) are marked
-`not checked` or `no source`. Read a rule's **Research** line: `partial` or `contested` says exactly which part holds.
+`not checked` or `no source`. Each rule's **Research** line says how well it holds: `partial` or `contested` names
+exactly which part is supported.
+
+## Privacy and what it runs
+
+UXProof is plain text: one skill, one agent and one command, all Markdown. It has no hooks, no MCP servers, no
+scripts and no network calls. It sends nothing anywhere. The reviewer agent only reads your files and runs read-only
+`git` commands to list changed files; it never edits, builds or installs anything.
+
+## Install without the plugin system
+
+Copy the folders by hand instead:
+
+| Where | Copy | Effect |
+| --- | --- | --- |
+| `~/.claude/skills/ux-guidelines/` | the `skills/ux-guidelines` folder | the rules in every project on this machine |
+| `~/.claude/agents/` | `agents/ux-reviewer.md` | the reviewer agent everywhere |
+| `<project>/.claude/skills/ux-guidelines/` | the `skills/ux-guidelines` folder | only that project (commit it to share with your team) |
+
+## Feedback
+
+Found a rule that's wrong or missing? [Open an issue](https://github.com/aseel1/uxproof/issues).
 
 ## License
 
