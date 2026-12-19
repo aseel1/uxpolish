@@ -1,0 +1,17 @@
+{
+  "name": "uxproof",
+  "description": "UXProof: research-checked UX and UI rules for Claude Code",
+  "owner": {
+    "name": "Aseel Shaheen"
+  },
+  "plugins": [
+    {
+      "name": "uxproof",
+      "description": "Research-backed UX and UI rules for designing, building and reviewing screens in any web or mobile product: a skill, a usability-review agent and a /ux-review command",
+      "source": "./",
+      "author": {
+        "name": "Aseel Shaheen"
+      }
+    }
+  ]
+}

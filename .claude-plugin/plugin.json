@@ -1,0 +1,22 @@
+{
+  "name": "uxproof",
+  "displayName": "UXProof",
+  "description": "Research-backed UX and UI rules for designing, building and reviewing screens in any web or mobile product: a skill, a usability-review agent and a /ux-review command",
+  "version": "1.0.0",
+  "author": {
+    "name": "Aseel Shaheen"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ux",
+    "ui",
+    "usability",
+    "accessibility",
+    "forms",
+    "e-commerce",
+    "rtl",
+    "design-review"
+  ],
+  "homepage": "https://github.com/aseel1/uxproof",
+  "repository": "https://github.com/aseel1/uxproof"
+}
