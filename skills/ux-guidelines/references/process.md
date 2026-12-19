@@ -4,26 +4,6 @@ Part of the ux-guidelines skill · rule prefix `PRC` · each rule's Research lin
 
 This chapter covers how a screen gets designed and checked rather than how it looks: what to design first, which paths and content to test before shipping, where a behaviour is specified, how small the visual system stays, and how design disputes are settled. No external research check was run for these rules, so each Research line reads not checked unless a related rule in another chapter was checked.
 
-## Summary
-
-| ID | Rule | Research |
-| --- | --- | --- |
-| PRC-01 | Design the commit path first, with its success and failure outcomes | not checked |
-| PRC-02 | Walk the unhappy path of every gate before shipping it | not checked |
-| PRC-03 | Specify loading-state timing next to the state (see FBK-03) | not checked |
-| PRC-04 | One shared block per job, never a variant per screen | not checked |
-| PRC-05 | Stress-check with worst-case content before shipping | not checked |
-| PRC-06 | Walk the whole flow in the running product with realistic data and timing | not checked |
-| PRC-07 | A tidier screen is not better if it removes needed context | not checked |
-| PRC-08 | Keep the visual system small and apply it everywhere | not checked |
-| PRC-09 | Sketch alternatives where nothing decides; record the choice | not checked |
-| PRC-10 | Spend polish where use is most frequent | not checked |
-| PRC-11 | Anchor a new module with its purpose and two or three goals | not checked |
-| PRC-12 | Settle structure in neutral boxes before colour | not checked |
-| PRC-13 | Audit how something is presented before rebuilding it | not checked |
-| PRC-14 | Settle design disputes with observed behaviour, one change at a time | not checked |
-| PRC-15 | When teaching a skill, have people practise on realistic artefacts | not checked |
-
 ## Rules
 
 ### PRC-01 · Design the commit path first, with both of its outcomes
@@ -155,19 +135,3 @@ This chapter covers how a screen gets designed and checked rather than how it lo
 - **Exceptions:** Reference material that people look up rather than learn. A quick knowledge check after the practice is fine.
 - **How to apply:** Build tutorial and onboarding steps on the product's real interface, or a faithful replica with realistic data; ask the learner to act, and give feedback on that action.
 - **How to check:** Each lesson or onboarding step asks the user to act on a realistic screen or object, not to recall a rule.
-
-## Tensions between approaches
-
-- **Explore alternatives against follow the decided design (PRC-09).** Common advice tells the designer to diverge on paper and pick. When an approved design, an established pattern or the platform convention already fixes the choice, divergence wastes effort. Deciding condition: diverge only where nothing decides, and then the owner of the product picks.
-- **A prototype walk against the running product (PRC-06).** Walking a clickable prototype is a good check before the design is judged, but a fixed prototype delay hides real timing behaviour. Deciding condition: a prototype finds gaps between screens; timing and data behaviour need the running product.
-- **Measure against convention (PRC-07, PRC-14).** Navigation and pricing experience says not to trust intuition and to measure; the famous link-colour test shows that measurement needs scale. Deciding condition: where there is no traffic to measure, fall back to the conventional option and direct observation, never to it-looks-cleaner.
-- **How small is small (PRC-08).** Small systems differ in details. The lesson that survives is that the system stays small and is applied everywhere.
-
-## Open questions a team should decide
-
-- What is the stress-check matrix (widths, zoom and text sizes, languages, one slow and one failing request), and is it part of the definition of done (PRC-05, PRC-06, MOB-08)?
-- Where are a module's purpose and goals, and the alternatives considered, recorded: a design doc, a decision record or the pull-request template (PRC-09, PRC-11)?
-- Who owns shared blocks, and how are near-duplicates found and consolidated (PRC-04)?
-- Does the product have the traffic and the metrics for controlled tests, or will contested details be settled by observation sessions (PRC-14)?
-- Which loading-timing values does the shared loading state adopt (PRC-03, FBK-03)?
-- Which surfaces count as most frequent, and from which data (PRC-10)?
