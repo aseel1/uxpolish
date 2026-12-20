@@ -1,6 +1,6 @@
-<p align="center"><img src=".claude-plugin/icon.png" alt="UXPolish icon" width="120"></p>
-
 # UXPolish
+
+![UXPolish: research-checked UX rules for Claude Code, with an example review of a checkout screen](assets/banner.png)
 
 **Research-checked UX and UI rules for Claude Code.** UXPolish makes Claude build screens that real users can finish:
 clear buttons, honest totals, forms that don't punish mistakes, loading and empty states that make sense, and safe
