@@ -15,32 +15,18 @@ want the result to feel polished, not just work.
 | **UX guidelines skill** | About 240 rules Claude follows while it builds or edits UI: button hierarchy and labels, busy and disabled states, loading, empty and error states, success feedback and undo, forms and validation, confirmations and destructive actions, lists, tables, cards, prices and totals, checkout and multi-step flows, navigation and search, colour and contrast, spacing, motion, microcopy, right-to-left (RTL) languages, touch targets and mobile. It loads automatically when a task is about UI. |
 | **19 reference chapters** | Each rule's reasoning, a research verdict (checked against NN/g, Baymard, WCAG 2.2, GOV.UK, Apple, Material…), its exceptions, and how to check it. |
 | **`ux-reviewer` agent** | A read-only usability reviewer. It reports each finding with a rule id, `file:line`, what the user experiences, the fix, and whether it belongs in this screen or in your shared components. |
-| **`/uxpolish:ux-review` command** | Runs the reviewer on a screen, a folder, or your current changes. |
+| **`ux-review` command** | Runs the reviewer on a screen, a folder, or your current changes. |
 
 ## Install
 
-In Claude Code, run:
-
-```
-/plugin marketplace add aseel1/uxpolish
-/plugin install uxpolish@uxpolish
-```
-
-Or from your terminal:
-
-```
-claude plugin marketplace add aseel1/uxpolish
-claude plugin install uxpolish@uxpolish
-```
-
-Start a new Claude Code session afterwards. To get updates later, run `claude plugin update uxpolish@uxpolish`.
+Find **UXPolish** in the Claude plugin directory and install it from there.
 
 ## Use
 
 - **While building:** just work as usual. When a task touches UI (a form, a list, a dialog, a checkout, button text),
   Claude loads the rules and follows them.
-- **To review a screen:** `/uxpolish:ux-review src/app/checkout`, or `/uxpolish:ux-review` with nothing after it to
-  review the files you changed. You can also ask: "use the ux-reviewer agent on the settings page".
+- **To review a screen:** run the `ux-review` command with a folder or screen name after it, or with nothing after
+  it to review the files you changed. You can also ask: "use the ux-reviewer agent on the settings page".
 - **To see why a rule exists:** look up its id (for example `SAF-01`) in the matching chapter under
   `skills/ux-guidelines/references/`.
 
@@ -56,7 +42,7 @@ Example prompts:
 
 ## Your project's rules come first
 
-UXPolish ranks **below** your project's own instructions (`CLAUDE.md`, `AGENTS.md`, your own skills), your design
+UXPolish ranks **below** your project's own instructions and skills, your design
 system and any approved design. It never fights decisions your team already made. Rules that start with **Prefer**
 are suggestions, not defects.
 
@@ -69,19 +55,9 @@ exactly which part is supported.
 
 ## Privacy and what it runs
 
-UXPolish is plain text: one skill, one agent and one command, all Markdown. It has no hooks, no MCP servers, no
-scripts and no network calls. It sends nothing anywhere. The reviewer agent only reads your files and runs read-only
-`git` commands to list changed files; it never edits, builds or installs anything.
-
-## Install without the plugin system
-
-Copy the folders by hand instead:
-
-| Where | Copy | Effect |
-| --- | --- | --- |
-| `~/.claude/skills/ux-guidelines/` | the `skills/ux-guidelines` folder | the rules in every project on this machine |
-| `~/.claude/agents/` | `agents/ux-reviewer.md` | the reviewer agent everywhere |
-| `<project>/.claude/skills/ux-guidelines/` | the `skills/ux-guidelines` folder | only that project (commit it to share with your team) |
+UXPolish is plain text: one skill, one agent and one command, all Markdown. It runs no programs and makes no network
+calls. It sends nothing anywhere. The reviewer agent only reads and searches your files; it never edits, builds or
+installs anything.
 
 ## Feedback
 

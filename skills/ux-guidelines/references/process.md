@@ -18,7 +18,7 @@ This chapter covers how a screen gets designed and checked rather than how it lo
 ### PRC-02 · Walk the unhappy path of every gate before shipping it
 
 - **Rule:** Before shipping a gate or required step (sign-in, verification, a required set of fields, an approval rule, a payment step), walk its failure branch end to end: wrong or missing input, the refusal message, recovery (reset, resend), waiting, session expiry and leaving halfway. The happy path alone does not show what the gate costs.
-- **Why:** The happy path hides the cost. People give up in the failure branch (forgotten credentials, a reset email, a countdown) and often never come back.
+- **Why:** The happy path hides the cost. People give up in the failure branch (a forgotten password, a reset email, a countdown) and often never come back.
 - **Research:** Not checked for this rule
 - **Exceptions:** None stated. Whether the gate should exist at all is FLW-05 (and COM-12 for checkout).
 - **How to apply:** Add an unhappy-path walk to the review checklist for every gate. Each refusal names what is missing and where to fix it; input survives a failed submit and a re-login; leaving halfway asks before discarding entered data (SAF-03). Fix gaps that a shared component owns (session expiry, the unsaved-changes question) in that component, not on one screen.
