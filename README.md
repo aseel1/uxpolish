@@ -19,7 +19,7 @@ want the result to feel polished, not just work.
 
 ## Where to get it
 
-UXPolish is available in the Claude plugin directory.
+UXPolish has been submitted to the Claude plugin directory and will appear there once its review is complete.
 
 ## Use
 
