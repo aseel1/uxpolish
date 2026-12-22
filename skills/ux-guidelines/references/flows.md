@@ -10,7 +10,7 @@ This chapter covers how a long task is cut into named steps, how the user sees w
 
 - **Rule:** In a multi-step flow, show the position as text (step n of N, with the current step's name). Give every step one of three distinct states, done, current or upcoming, and expose each state in text or programmatically, not only through colour or an icon. Keep some position cue visible on every step and at every width, including when steps are collapsed. Put the forward action only on the current step. Draw a step as locked only when it truly cannot be opened yet.
 - **Why:** The indicator orients the user: it shows how far they have come, how much remains and what the current step is called. That completion claim is contested by field data (see Research), so the rule rests on orientation and accessibility, not on completion rates.
-- **Research:** Partial - [W3C WAI: Multi-page Forms][r1]; [NN/g: Wizards: Definition and Design Recommendations (2017)][r2]; [GOV.UK Design System: Question pages][r3]. The form of the indicator holds.
+- **Research:** Partial
 - **Exceptions:** A locked state applies only where a step really depends on earlier input. Where later steps can be opened freely, draw them as upcoming, not locked.
 - **How to apply:**
   - Build the counter, the three states and a compact narrow-screen indicator into the shared stepper component, so every flow gets them at once. Screens do not add their own counters or progress bars.
@@ -24,7 +24,7 @@ This chapter covers how a long task is cut into named steps, how the user sees w
 
 - **Rule:** Let the user return to any finished step from the progress indicator or the step itself, with everything they entered still there. When a step is finished, collapse it into a short read-only summary of its key values, bound to what was actually chosen (never a static label), with a clear way to reopen it for editing, instead of leaving the step's editable fields on screen. On a final review, each summary item leads back to the step it came from.
 - **Why:** Fixing an earlier mistake should not feel like starting over or scrolling back through the whole form. Showing the current value on a collapsed item saves opening it just to check.
-- **Research:** Supported - [Baymard: Always Collapse Completed Accordion Checkout Steps into Summaries (2023)](https://baymard.com/research-articles/accordion-checkout-usability); [W3C WAI: Multi-page Forms][r1]; [W3C: Understanding SC 3.3.7 Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html). Baymard found that a completed step showing only its header forced users to reopen it to check it, which led to errors and abandonment; summaries fixed this and also strengthened the sense of progress.
+- **Research:** Supported
 - **Exceptions:** In a read-only view of a finished record, summaries have nothing to edit.
 - **How to apply:**
   - Keep each step's state alive when it collapses: hide the step's content rather than destroying and recreating it, and keep its values in state that survives navigation between steps.
@@ -38,7 +38,7 @@ This chapter covers how a long task is cut into named steps, how the user sees w
 
 - **Rule:** Give each step a short, plain title that says what the step asks for (Contact, Delivery, Payment), and show it with the step's marker as well as on the step itself, so the user can see what is coming and not only its number. Mark optional steps as optional.
 - **Why:** A number alone does not tell the user what the next step will ask for. A name lets them predict the work that remains.
-- **Research:** Supported - [NN/g: Wizards: Definition and Design Recommendations (2017)][r2]; [W3C WAI: Multi-page Forms][r1]; [Material Design (M1): Steppers](https://m1.material.io/components/steppers.html). NN/g asks for short, descriptive step labels that say what the user will do next.
+- **Research:** Supported
 - **Exceptions:** When users already know an established name for a step (from a paper form, a regulation or an earlier version of the product), keeping that name can matter more than brevity (inference).
 - **How to apply:**
   - Prefer a noun phrase of about one to three words that names what the step asks for; do not repeat the name of the whole flow in each step.
@@ -51,7 +51,7 @@ This chapter covers how a long task is cut into named steps, how the user sees w
 
 - **Rule:** Order a flow so that the step that delivers the user's goal comes before administrative, registration or optional data requests, as long as nothing asked later would invalidate what was entered earlier. Inside a step, put the deciding fields first and notes and optional fields last. When administrative fields are filled with defaults so they do not block the flow, default only values that are safe to assume, never a money amount, and keep every defaulted value visible so a wrong default gets noticed.
 - **Why:** For repeat users the reason that carries over is less effort before the core task (inference). Defaults keep the flow moving, but users rarely change them, so a hidden wrong default slips through.
-- **Research:** Partial - [First Round Review: The Tenets of A/B Testing from Duolingo's Master Growth Hacker (2017)](https://review.firstround.com/the-tenets-of-a-b-testing-from-duolingos-master-growth-hacker/); [NN/g: The EAS Framework for Simplifying Forms (2025)][r4]; [NN/g: Login Walls Stop Users in Their Tracks][r5]. The +20% figure traces to Gina Gotthilf, Duolingo's former VP of Growth, in a 2017 interview: moving the sign-up screen back a few steps gave about a 20% increase in daily active users.
+- **Research:** Partial
 - **Exceptions:** When an established flow's order is familiar to its users, reordering it has a retraining cost; weigh that before changing it (inference). A step that later steps depend on (choosing the customer before their open invoices) has to come first.
 - **How to apply:**
   - In consumer onboarding, deliver the core value before asking for an account (see FLW-05 and FLW-08).
@@ -64,7 +64,7 @@ This chapter covers how a long task is cut into named steps, how the user sees w
 
 - **Rule:** Do not put a prerequisite that the task itself does not need in front of the main task: let people buy as a guest by default with sign-in as a secondary link, do not make a password the gate to paying for returning users, and offer account creation after success (FLW-08). When the task does need a related record (a customer, a supplier, an address), let the user create it without leaving the flow. When the goal is blocked only temporarily, let the user proceed now with the delay stated, rather than sending them away to come back later. When a prerequisite cannot be met inside the flow, say so on entry, before any work, and name where to fix it.
 - **Why:** Finding out at the final step that a precondition was never possible wastes everything entered.
-- **Research:** Partial - [Jared Spool: The $300 Million Button (2009)](https://articles.centercentre.com/three_hund_million_button/); [NN/g: Login Walls Stop Users in Their Tracks][r5]; [Baymard: Cart Abandonment Rate statistics](https://baymard.com/lists/cart-abandonment-rate). Spool's figures are accurate as quoted: 45% duplicate registrations, about 160,000 password requests a day, 75% of requesters never bought, then +45% purchasing customers, +$15M in the first month and +$300M in the first year.
+- **Research:** Partial
 - **Exceptions:** Sign-in is legitimate where the product requires an identity (internal tools, account-bound services). Proceeding with a stated consequence applies only where the business rule allows it; a hard rule still refuses, and the submit check stays the gate. A related record the task genuinely needs (a payer on a receipt) is not an unneeded gate; creating it in-flow is an inference.
 - **How to apply:**
   - In checkout, make guest the default path and sign-in a secondary link; offer account creation on the confirmation (FLW-08).
@@ -79,7 +79,7 @@ This chapter covers how a long task is cut into named steps, how the user sees w
 
 - **Rule:** Choose between one screen and several steps by the content's structure: distinct stages become steps; one header plus one working area stays on one screen; a short form stays on one screen. Length is only a secondary hint: when a form runs to several screens of scrolling, splitting it into a few steps (each about one viewport) can help. Cut unneeded fields before restructuring.
 - **Why:** What holds is that field count matters more than step count, and that wizards suit novice or infrequent work better than frequent expert work.
-- **Research:** Partial - [Baymard: One-page checkout](https://baymard.com/research-articles/one-page-checkout); [Baymard: Checkout Flow Average Form Fields (2024)](https://baymard.com/research-articles/checkout-flow-average-form-fields); [NN/g: Wizards: Definition and Design Recommendations (2017)][r2]. The figures check out: Baymard currently gives 17% for a too long or complicated checkout, and the 2024 checkout average is 11.3 fields (11.8 in 2021, 12.7 in 2019), with about 8 enough; do not mix that with the older 14.88-field benchmark.
+- **Research:** Partial
 - **Exceptions:** Short forms stay on one screen. Frequent expert users may be better served by one dense screen than by a wizard.
 - **How to apply:**
   - Decide the surface by structure first: a stepped wizard for distinct stages, a single screen with a header and a working area for one-record-plus-lines tasks, a side panel or dialog for editing one record from a list.
@@ -91,7 +91,7 @@ This chapter covers how a long task is cut into named steps, how the user sees w
 
 - **Rule:** Give each step one clear task, stated briefly; where a hint is needed, it points the way without doing the work. For first-time guided flows (onboarding, setup), one decision per screen works well. For repeat data entry, use one logical decision group per step, with the step title as its instruction, rather than one field per screen. Keep any intro before the first interaction short: a one-line hook, a short list of what the user will get or need, and a time estimate.
 - **Why:** One decision at a time feels light, while a form feels like work. A single instruction removes doubt about what to do. People who repeat the same task many times a day are slowed down by one question per screen (inference, backed by NN/g).
-- **Research:** Partial - [GOV.UK Design System: Question pages][r3]; [DWP Design System: Hint text](https://design-system.dwp.gov.uk/guidance/hint-text/); [NN/g: Wizards: Definition and Design Recommendations (2017)][r2]. A single task per step, stated briefly, holds: GOV.UK starts with one question per page and makes the question the page heading, and DWP keeps hint text to a few words, ideally one sentence.
+- **Research:** Partial
 - **Exceptions:** The hint idea is about learning products and carries over to other products only as short help text.
 - **How to apply:**
   - Match the granularity to the audience: one decision per screen for first-time guided flows; one decision group per step for repeat work.
@@ -104,7 +104,7 @@ This chapter covers how a long task is cut into named steps, how the user sees w
 
 - **Rule:** Keep optional commitments (creating an account, saving details, saving as a template, remembering filters) out of the form that does the task. Offer them only after the task has succeeded, clearly marked optional, with any opt-in defaulting to off. How a success state presents these offers is owned by FBK-05.
 - **Why:** Asked after the value has been delivered, the request no longer blocks the task.
-- **Research:** Supported - [Baymard: Offer 'Delayed Account Creation' at the Confirmation Step](https://baymard.com/research-articles/delayed-account-creation); [NN/g: The EAS Framework for Simplifying Forms (2025)][r4]. Baymard found that the confirmation step is the best place for an optional account, and that asking up front burdens users.
+- **Research:** Supported
 - **Exceptions:** A follow-up that always has to happen (printing a required receipt) can run automatically after success; it is not an optional extra (FBK-05).
 - **How to apply:**
   - Move optional checkboxes and fields out of the task form and onto the completion state, reusing what the user already entered (the email for an account, the entered filters for a saved view).
@@ -116,7 +116,7 @@ This chapter covers how a long task is cut into named steps, how the user sees w
 
 - **Rule:** Show the subject of the transaction at the top of the flow: what is being bought, booked or recorded (product, variant, quantity and price in a checkout; customer, record type, date and key identifiers in a data-entry wizard). Keep that summary visible while the detailed fields below are collapsed, include every defaulted value so it can be checked, and show a required field that is still empty as missing rather than leaving it out.
 - **Why:** The user confirms exactly what they are committing to before entering anything. Showing the current value where it is set saves opening the form just to check it. Showing what is still empty moves a missing required field from a refusal at submit to where the user can see it early (inference).
-- **Research:** Not checked.
+- **Research:** Not checked
 - **Exceptions:** Show only data the record actually carries; do not add a datum to the header that the transaction does not have. In a read-only view there is nothing left to fill.
 - **How to apply:**
   - Use one shared header or summary component for flows, fed from the live values so it follows edits; screens do not build their own summary strips.
@@ -124,8 +124,3 @@ This chapter covers how a long task is cut into named steps, how the user sees w
   - Give the shared header a missing state for an empty required field (a visible placeholder with text, not colour alone), instead of dropping the item.
 - **How to check:** In code, the header is computed from the flow's live state and includes every required or defaulted field. In the running UI, collapse the details and read the header: it says what is being committed, shows the defaults, and marks anything still missing.
 
-[r1]: https://www.w3.org/WAI/tutorials/forms/multi-page/
-[r2]: https://www.nngroup.com/articles/wizards/
-[r3]: https://design-system.service.gov.uk/patterns/question-pages
-[r4]: https://www.nngroup.com/articles/eas-framework-simplify-forms/
-[r5]: https://www.nngroup.com/articles/login-walls/

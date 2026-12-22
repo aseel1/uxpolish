@@ -10,7 +10,7 @@ This chapter covers how a product tells people that something worked, is still w
 
 - **Rule:** When an action succeeds, the message names the action that actually ran (created, updated, approved, cancelled, archived, deleted). Never reuse a generic success text for a specific action. When the record has an identity the user will check or quote later, the message names that too: the reference or order number the server assigned, the item and its variant, and the key amount, date or time window. After a delete or a move, say where the item went (moved to trash, archived) so the user knows whether it can be recovered.
 - **Why:** Repeating the request back tells the user the system understood it, so they stop wondering whether it worked. Identifying details such as item, variant and price let them verify that the right thing happened without leaving. A message that names the exact action exposes a mis-tap at once, for example deleted when the user meant archived. A truthful result also tells the user where the item went. For anyone who files, quotes or looks up the record later, the reference number is the one fact they need, and a bare saved message leaves it out.
-- **Research:** Supported - [NN/g: Visibility of System Status][r1], [NN/g: Adding an Item to a Shopping Cart (Laubheimer 2018)][r2], [GOV.UK Design System: Confirmation pages][r3]. People need to know at once whether an action succeeded; a confirmation that carries identifying details lets them verify it, and GOV.UK requires the reference number when there is one.
+- **Research:** Supported
 - **Exceptions:** When shared code cannot tell whether the action was a create or an edit, neutral wording (saved) is better than a wrong verb; a created message after an edit is exactly the mismatch this rule guards against. Greeting the person by name suits a confirmation addressed to a customer (weak, one demonstration); in a back-office tool where people confirm their own entry it adds nothing.
 - **How to apply:**
   - Make the API that creates or changes a record return what the message needs (the assigned number, the final amount). If it returns nothing, fix the backend rather than fall back to generic text.
@@ -25,7 +25,7 @@ This chapter covers how a product tells people that something worked, is still w
 
 - **Rule:** For an irreversible, money-moving or server-numbered operation (placing an order, paying, submitting a financial document, approving, cancelling), show success only after the awaited request has resolved. Never show the success message first. Block a repeated submission on the client and make the operation idempotent on the server. The busy state of the commit button itself: see ACT-05.
 - **Why:** A doubtful user taps again, and a button that accepts the extra tap risks a duplicate payment. Taking back a success the user has already acted on is worse than a short visible wait. FBK-11 carves out the low-risk cases where an optimistic update is fine.
-- **Research:** Supported - [NN/g: Response Times: The 3 Important Limits][r4], [GOV.UK Design System: Button (preventDoubleClick)](https://design-system.service.gov.uk/components/button/), [gov.gr design system: Button](https://guide.services.gov.gr/docs/components/button). Past about 1 s feedback is needed; GOV.UK ships a double-click guard, and gov.gr warns that a client-side guard needs a server-side counterpart (an idempotent save).
+- **Research:** Supported
 - **Exceptions:** Frequent, low-risk, reversible changes can skip the wait (FBK-11). A client-side guard never replaces a server-side duplicate check.
 - **How to apply:**
   - Every commit handler awaits the request and shows success only after it resolves; on failure it shows the error and leaves the user's input intact.
@@ -42,7 +42,7 @@ This chapter covers how a product tells people that something worked, is still w
   - on a reload, keep the previous rows visible until the new ones replace them;
   - never show the empty or no-data text while a request is in flight (STA-01).
 - **Why:** A loader that flashes for a frame on a fast response reads as a glitch, not information. Blanking and refilling a list makes it blink. A loader held for a minimum time reads as a deliberate loading state.
-- **Research:** Partial - [NN/g: Progress Indicators Make a Slow System Less Insufferable (Sherwin 2014)](https://www.nngroup.com/articles/progress-indicators/), [GitHub Primer: Loading][r5], [W3C: ARIA22 role=status](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22). NN/g says a looping animation distracts for anything under 1 s, and Primer says not to show a loading state under 1 s.
+- **Research:** Partial
 - **Exceptions:** Filtering rows already in memory (a quick-search box, client-side filtering of a loaded page) is instant and never needs a loader.
 - **How to apply:**
   - Implement the delay and the hold once, in the shared list component or data-fetching layer. Screens add no spinner, overlay or timer of their own.
@@ -58,7 +58,7 @@ This chapter covers how a product tells people that something worked, is still w
   - Known (a table's columns, a card grid, fixed dashboard tiles, a product-page template): preview that layout while loading. For a list this means the first load into an empty frame; a reload keeps its old rows (FBK-03).
   - Decided by the response (record found or not found, draft or approved, allowed or denied, a balance page or an offer page): show a layout-neutral spinner. Alternatively, render the shared shell first and wait only in the area that varies, or fetch which variant applies first and then show its matching skeleton.
 - **Why:** A skeleton commits to a shape. When the real content differs, the screen jumps and the skeleton has misled the user. The claim that a structural preview makes the same wait feel shorter is weak and contested (FBK-12), so the rule rests on avoiding the jump, not on felt speed.
-- **Research:** Partial - [NN/g: Skeleton Screens 101 (Tankala 2023)][r6], [GitHub Primer: Loading][r5], [Mejtoft, Långström & Söderström, ECCE 2018][r7]. NN/g reserves skeletons for full-page loads and spinners for a single module, and says a skeleton follows the final structure; Primer reserves skeletons for large content areas and warns against layout shift.
+- **Research:** Partial
 - **Exceptions:** Short actions (save, approve, pay) use the button's busy state (ACT-05), not a skeleton.
 - **How to apply:**
   - Keep loading, not found, failed and loaded as distinct values in each view's state (an explicit status field, or separate values for loading and not found), so the right visual can attach.
@@ -75,7 +75,7 @@ This chapter covers how a product tells people that something worked, is still w
 
   A follow-up started from there confirms again with its concrete result. Optional extras are offered only after success, reuse what was already entered, ask for at most one field, and always have a plain way to decline. Never navigate away while the success message is still opening.
 - **Why:** A dead-end message ends the interaction, and with nothing to do next the user leaves. Offering the follow-up while intent is high captures it. A primary button that names the interrupted task brings the user straight back to it. Concrete details such as date and time make the result checkable, and a keep action lets the user hold on to it. After success the user is no longer blocked, so an optional offer costs little (inference).
-- **Research:** Supported - [GOV.UK Design System: Confirmation pages][r3], [Baymard: Order confirmation page](https://baymard.com/blog/order-confirmation-page), [NN/g: Designing for Long Waits and Interruptions (Kaplan 2021)][r8]. GOV.UK requires a reference number, what happens next, links to likely next tasks and a way to keep a record; Baymard puts optional offers only after the transaction; NN/g says success messages should stay until dismissed and carry the outcome.
+- **Research:** Supported
 - **Exceptions:** When a follow-up is always required (a receipt that must be printed every time), it may run automatically; the completion state then confirms it instead of offering it (inference). Leaving the flow after the final step is fine (FBK-07).
 - **How to apply:**
   - Build the completion once, in the shared wizard or checkout shell, so every flow gets it.
@@ -89,7 +89,7 @@ This chapter covers how a product tells people that something worked, is still w
 
 - **Rule:** Never confirm a state-changing action only with a short, self-dismissing message. Confirm it with its durable result where the user acted: the new row, the updated count or running total, the item visible in a cart panel that stays open. A non-modal toast or snackbar may accompany that result. A snackbar that carries an Undo is a valid pattern (SAF-09) when it shows how long it remains, meets WCAG 2.2.1 (it does not auto-dismiss while it carries an action, or its time can be extended; SAF-10), is announced as a status message, and is never used for an error the user must act on. Keep a blocking success modal for the end of a significant flow (FBK-05), not for frequent saves.
 - **Why:** A confirmation that stays gives certainty, and after a save the user wants proof the effort was kept. A modal on every save is the opposite failure: it interrupts, and users learn to dismiss it unread.
-- **Research:** Supported - [NN/g: Adding an Item to a Shopping Cart (Laubheimer 2018)][r2], [NN/g: Modal & Nonmodal Dialogs](https://www.nngroup.com/articles/modal-nonmodal-dialog/), [GitHub Primer: Accessible toasts](https://primer.style/accessibility/toasts/). NN/g reserves modals for critical or irreversible moments and warns that overuse trains users to ignore them, so a blocking modal on every save is not the cure.
+- **Research:** Supported
 - **Exceptions:** An error that needs action never goes in a toast; it belongs inline or in a dialog.
 - **How to apply:**
   - Make sure the durable result is visible next to where the user is working: keep the new row in view, update the total beside the list, and briefly highlight what changed.
@@ -102,7 +102,7 @@ This chapter covers how a product tells people that something worked, is still w
 
 - **Rule:** When people add several items in a row (cart items, document lines, payment methods, items moved between two lists), keep them on the same screen with their position, filters and context. Move on to the next stage only after the action that normally ends the task. After a side flow, return the user to the task that was interrupted, with a primary button naming it. When the final step returns to a list, restore that list's filters, page and scroll (NAV-08).
 - **Why:** Redirecting after every add makes users go back, scroll and find their place each time. A single-item user wants to move on anyway, so a jump after the final step costs nothing. After a side flow, returning straight to the interrupted task saves searching for it.
-- **Research:** Supported - [NN/g: Adding an Item to a Shopping Cart (Laubheimer 2018)][r2], [NN/g: Visibility of System Status][r1]. Returning to an interrupted task fits general flow guidance; no study of that specific point was found.
+- **Research:** Supported
 - **Exceptions:** A redirect is fine when the add is normally the last step.
 - **How to apply:**
   - After an add or a move, do not navigate, switch steps or collapse the current step.
@@ -120,7 +120,7 @@ This chapter covers how a product tells people that something worked, is still w
   - one primary way to continue;
   - a secondary way to deeper help, only when a help target exists.
 - **Why:** A reason teaches, while a bare verdict leaves the person guessing. The explanation lands at the moment of interest. Help placed inside the feedback is one step away exactly when the question comes up.
-- **Research:** Supported - [NN/g: Error-Message Guidelines (Neusesser & Sunwall 2023)](https://www.nngroup.com/articles/error-message-guidelines/), [GOV.UK Design System: Error message](https://design-system.service.gov.uk/components/error-message/). Describe the exact problem, offer a remedy, and link to help sparingly; avoid vague words like invalid.
+- **Research:** Supported
 - **Exceptions:** The structure was designed for success feedback; extending it to refusals is an adaptation. A refusal about a single field belongs next to that field, not in a dialog (see the validation chapter). A failed request is reported once, in one channel.
 - **How to apply:**
   - Give the shared dialog component variants for the common refusals: an amount mismatch (two labelled amounts and the difference computed for the user, all formatted by the currency formatter with thousands separators) and missing data (an intro naming what is missing and a hint naming where to fix it). Let both take parameters, so a figure can appear in the text.
@@ -132,7 +132,7 @@ This chapter covers how a product tells people that something worked, is still w
 
 - **Rule:** When a running sum reaches its target, switch the difference or progress indicator to a calm success state: an icon, wording and the updated figures. Examples: a payment covers the balance, a deposit equals the selected items, the remainder reaches zero, a cart crosses a free-shipping threshold. Do not signal only when the sums are wrong. Never use colour alone. Celebration effects such as confetti suit a consumer milestone at most, never a bookkeeping or professional tool, and always honour reduced-motion settings.
 - **Why:** Clear feedback confirms that the goal was reached and that the value is exactly what the user meant. Otherwise the user only ever learns about mismatches.
-- **Research:** Supported - [Baymard: Usability Testing of Inline Form Validation](https://baymard.com/blog/inline-form-validation), [A List Apart: Inline Validation in Web Forms (Wroblewski 2009)](https://alistapart.com/article/inline-validation-in-web-forms/), [NN/g: Indicators, Validations, and Notifications](https://www.nngroup.com/articles/indicators-validations-notifications/). Positive validation gives a sense of progress and spares re-checking; Wroblewski found success messages confuse only when the system cannot know a value is correct, and a sum equal to its target is something it does know.
+- **Research:** Supported
 - **Exceptions:** Do not show a positive state for a value the system cannot know is correct (a name, an address); confirm only what can be verified.
 - **How to apply:** Build the balanced state into the shared totals or progress component, with a success token that adapts to light and dark themes, an icon, wording in every locale (gender-neutral in Hebrew and Arabic), and an announcement through a status region. Screens do not add their own colours for it.
 - **How to check:** In code, the balanced state uses theme tokens, not colour literals, and carries text, not only colour. In the running UI, bring the difference to zero and back: the state changes visibly with an icon and words, a screen reader announces it, and contrast holds in dark mode.
@@ -141,7 +141,7 @@ This chapter covers how a product tells people that something worked, is still w
 
 - **Rule:** A skeleton follows the loaded layout: the same positions, column widths and row height, with bars aligned to the inline start (logical start/end properties, so it mirrors in RTL locales). It fills the visible area with rows rather than promising a row count, which cannot be known before the response. Use shapes by content type: short bars for dates and amounts, longer bars for names and text, circles for avatars, blocks for media, gauges and cards. Each shared component gets its own skeleton (table rows, card list, form panel, detail cards). Totals show neutral bars, never a placeholder figure such as 0.00. Any shimmer honours reduced motion and stops when loading ends.
 - **Why:** When the placeholder matches, the user pre-reads the structure and nothing shifts when content arrives; any mismatch shows up as a jump.
-- **Research:** Partial - [NN/g: Skeleton Screens 101 (Tankala 2023)][r6], [W3C WAI: Understanding SC 2.2.2 Pause, Stop, Hide](https://www.w3.org/WAI/WCAG21/Understanding/pause-stop-hide.html), [W3C i18n: Structural markup and right-to-left text](https://www.w3.org/International/questions/qa-html-dir). NN/g says skeletons mimic the final layout with content-type shapes, rejects frame-only skeletons, and notes that shimmer can distract or cause accessibility problems.
+- **Research:** Partial
 - **Exceptions:** Where the layout is not known in advance, use FBK-04's spinner instead.
 - **How to apply:**
   - Build skeletons once, in the shared list, card list, form panel, detail and wizard components, with one loading announcement per group of placeholders rather than one per bar.
@@ -154,7 +154,7 @@ This chapter covers how a product tells people that something worked, is still w
 
 - **Rule:** Show a result before the server confirms it only for frequent, low-risk, reversible actions that almost always succeed: sending a chat message, liking or starring, toggling a non-money flag, adding a note, ticking a settings checkbox, adding to a wishlist. The trigger returns to idle at once instead of showing a blocking spinner. Mark the item with a small, quiet pending sign until the server confirms. If the call fails, keep the user's change on the item, flag that item in the error style and offer a retry in place. Never do this for payments, orders, money documents, server-numbered records or anything that prints (FBK-02, ACT-05).
 - **Why:** A spinner on the trigger makes the user watch a round trip whose outcome is almost always success. The pending sign stays honest about the real state without demanding attention. On failure, retyping is costly, and the error sits where the user's attention already is.
-- **Research:** Partial - [React: useOptimistic](https://react.dev/reference/react/useOptimistic), [NN/g: Response Times: The 3 Important Limits][r4]. The mechanism is documented (a per-item pending flag; fall back and show the error on failure), and the 0.1 s limit for an instant feel motivates it.
+- **Research:** Partial
 - **Exceptions:** Money, server-numbered records and anything that prints follow FBK-02 and ACT-05. For a toggle in a table row, reverting the row on failure instead of keeping the change is an acceptable variant.
 - **How to apply:** Build the pending marker, failure flag and retry once, in the shared list or data layer (React's `useOptimistic` is one example of the mechanism), so screens only declare which actions are optimistic. Keep the user's input on failure. Give the pending and failed signs text alternatives, and announce failures.
 - **How to check:** In code, optimistic updates are limited to declared low-risk actions; no money or numbered record is shown as saved before its request resolves; failures restore or flag the item and are announced. In the running UI, go offline and perform an optimistic action: the item shows pending, then failed with a retry, and the input is not lost.
@@ -163,7 +163,7 @@ This chapter covers how a product tells people that something worked, is still w
 
 - **Rule:** Treat loading placeholders as a perception aid only, and keep fixing slow requests. A wait over about 10 s needs a percent-done indicator or a time estimate, whatever the placeholder.
 - **Why:** Two variants can take the same 2.0 s while only the felt wait changes.
-- **Research:** Supported - [NN/g: Skeleton Screens 101 (Tankala 2023)][r6], [Mejtoft, Långström & Söderström, ECCE 2018][r7], [NN/g: Response Times: The 3 Important Limits][r4]. NN/g says skeletons "do not replace performance-optimization efforts".
+- **Research:** Supported
 - **Exceptions:** None stated.
 - **How to apply:** Log a slow request as a performance issue, not as a loading-visual task. For operations that can exceed about 10 s, show percent done or an estimate, and offer to continue in the background (FBK-13).
 - **How to check:** Judgement. In the running UI, time the slowest common loads; anything over about 10 s shows progress or an estimate.
@@ -172,7 +172,7 @@ This chapter covers how a product tells people that something worked, is still w
 
 - **Rule:** When an operation is accepted but finishes later, say who or what handles it, when to expect the result, and where it will appear, instead of a vague acknowledgement. On the receiving side, route the request to its owner at once with enough context to act, so the promised time can be kept.
 - **Why:** A named owner and a time promise replace uncertainty with an expectation the user can rely on. A fast, context-rich hand-off is what makes a fast response possible.
-- **Research:** Supported - [GOV.UK Design System: Confirmation pages][r3], [NN/g: Designing for Long Waits and Interruptions (Kaplan 2021)][r8], [GitHub Primer: Loading][r5]. GOV.UK requires what happens next and when; NN/g and Primer treat work over about 10 s as a background task with an estimate and a salient completion message.
+- **Research:** Supported
 - **Exceptions:** None stated. A card with a real person's photo suits consumer service; in an internal tool, a team or process name and a time are enough.
 - **How to apply:**
   - Write the confirmation for deferred work with three facts: the owner (a person, team or process), a realistic time (reply time, shipping window, ready in about n minutes), and where the result will appear (email, notifications, a downloads page, the order page).
@@ -184,7 +184,7 @@ This chapter covers how a product tells people that something worked, is still w
 
 - **Rule:** After a date range is chosen, echo it back as a formatted range with its length (days, or nights for stays). Add weekday names where they matter, as in bookings and travel; a filter needs the dates and, at most, the day count.
 - **Why:** It confirms the selection without re-reading the calendar.
-- **Research:** Not checked.
+- **Research:** Not checked
 - **Exceptions:** None stated.
 - **How to apply:** Build the echo once, in the shared date-range picker and in the filter-chip component that displays an active range; do not re-format it on each screen. Format dates with the locale's date formatter, write the day count as a plural-aware message (Arabic has dual and few/many forms), and in RTL locales isolate each date so the range reads in the right order.
 - **How to check:** In code, range text comes from one shared formatter. In the running UI, pick a range in each locale, including an RTL one: the dates read in order, and the count reads correctly for one day, two days and many days.
@@ -193,16 +193,8 @@ This chapter covers how a product tells people that something worked, is still w
 
 - **Rule:** Inline notices (in a form step, above a list, inside a panel) look like plain status messages placed next to the content they concern: an icon, a short title, an optional hint, and a tone from the shared set (info, success, warning, error). Never style important content like a coloured promotional strip or banner. How the notice looks is owned by LAY-17.
 - **Why:** Banner blindness: people learn to route their eyes around anything that looks like an ad.
-- **Research:** Not checked.
+- **Research:** Not checked
 - **Exceptions:** None stated. Weak: the evidence is about store homepages, and transferring it to inline notices is an inference.
 - **How to apply:** Provide one shared notice component with all four tones as theme tokens; screens use it and do not restyle it locally. Convey tone with an icon and text as well as colour. Announce a notice that appears dynamically through a status region.
 - **How to check:** In code, no screen-level notice styles or colour literals. In the running UI, notices sit beside the content they describe and do not look like ads or carousels.
 
-[r1]: https://www.nngroup.com/articles/visibility-system-status/
-[r2]: https://www.nngroup.com/articles/cart-feedback/
-[r3]: https://design-system.service.gov.uk/patterns/confirmation-pages/
-[r4]: https://www.nngroup.com/articles/response-times-3-important-limits/
-[r5]: https://primer.style/ui-patterns/loading/
-[r6]: https://www.nngroup.com/articles/skeleton-screens/
-[r7]: https://doi.org/10.1145/3232078.3232086
-[r8]: https://www.nngroup.com/articles/designing-for-waits-and-interruptions/

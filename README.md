@@ -13,7 +13,7 @@ want the result to feel polished, not just work.
 | Part | What it does |
 | --- | --- |
 | **UX guidelines skill** | About 240 rules Claude follows while it builds or edits UI: button hierarchy and labels, busy and disabled states, loading, empty and error states, success feedback and undo, forms and validation, confirmations and destructive actions, lists, tables, cards, prices and totals, checkout and multi-step flows, navigation and search, colour and contrast, spacing, motion, microcopy, right-to-left (RTL) languages, touch targets and mobile. It loads automatically when a task is about UI. |
-| **19 reference chapters** | Each rule's reasoning, a research verdict with sources (NN/g, Baymard, WCAG 2.2, GOV.UK, Apple, Material…), its exceptions, and how to check it. |
+| **19 reference chapters** | Each rule's reasoning, a research verdict (checked against NN/g, Baymard, WCAG 2.2, GOV.UK, Apple, Material…), its exceptions, and how to check it. |
 | **`ux-reviewer` agent** | A read-only usability reviewer. It reports each finding with a rule id, `file:line`, what the user experiences, the fix, and whether it belongs in this screen or in your shared components. |
 | **`/uxpolish:ux-review` command** | Runs the reviewer on a screen, a folder, or your current changes. |
 
