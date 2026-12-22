@@ -1,9 +1,7 @@
 ---
 name: ux-review
-description: "Review a named UI component or changed screens without modifying project files."
-argument-hint: "[path, component or flow] (default changed files)"
-disable-model-invocation: true
-disallowed-tools: Edit, Write, NotebookEdit
+description: "Run only when the user explicitly asks for the ux-review command. Reviews a named UI component or the changed screens without modifying any project file."
+argument-hint: "path, component or flow; empty for the changed files"
 ---
 
 # Review only

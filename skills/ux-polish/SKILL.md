@@ -1,8 +1,7 @@
 ---
 name: ux-polish
-description: "Refine an existing component or storefront with light, balanced or redesign scope. Preserve commercial facts and verify interactions."
-argument-hint: "[light | balanced | redesign] [path or component] [goal or constraints]"
-disable-model-invocation: true
+description: "Run only when the user explicitly asks for the ux-polish command. Refines an existing component or storefront with light, balanced or redesign scope, preserves commercial facts and verifies interactions."
+argument-hint: "light, balanced or redesign, then a path or component, then a goal"
 ---
 
 # Polish an existing component
