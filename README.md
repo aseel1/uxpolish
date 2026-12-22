@@ -17,15 +17,15 @@ want the result to feel polished, not just work.
 | **`ux-reviewer` agent** | A read-only usability reviewer. It reports each finding with a rule id, `file:line`, what the user experiences, the fix, and whether it belongs in this screen or in your shared components. |
 | **`ux-review` command** | Runs the reviewer on a screen, a folder, or your current changes. |
 
-## Install
+## Where to get it
 
-Find **UXPolish** in the Claude plugin directory and install it from there.
+UXPolish has been submitted to the Claude plugin directory and will appear there once its review is complete.
 
 ## Use
 
 - **While building:** just work as usual. When a task touches UI (a form, a list, a dialog, a checkout, button text),
   Claude loads the rules and follows them.
-- **To review a screen:** run the `ux-review` command with a folder or screen name after it, or with nothing after
+- **To review a screen:** use the `ux-review` command with a folder or screen name after it, or with nothing after
   it to review the files you changed. You can also ask: "use the ux-reviewer agent on the settings page".
 - **To see why a rule exists:** look up its id (for example `SAF-01`) in the matching chapter under
   `skills/ux-guidelines/references/`.
@@ -56,8 +56,7 @@ exactly which part is supported.
 ## Privacy and what it runs
 
 UXPolish is plain text: one skill, one agent and one command, all Markdown. It runs no programs and makes no network
-calls. It sends nothing anywhere. The reviewer agent only reads and searches your files; it never edits, builds or
-installs anything.
+calls. It sends nothing anywhere. The reviewer agent only reads and searches your files; it never changes them.
 
 ## Feedback
 

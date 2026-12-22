@@ -2,7 +2,7 @@
   "name": "uxpolish",
   "displayName": "UXPolish",
   "description": "Research-checked UX and UI rules for building and reviewing web and mobile screens: buttons, forms, validation, loading and empty states, confirmations, prices and checkout, navigation, contrast, RTL and mobile. Includes a read-only usability reviewer agent and a ux-review command.",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "author": {
     "name": "Aseel Shaheen"
   },
