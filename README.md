@@ -17,10 +17,6 @@ want the result to feel polished, not just work.
 | **`ux-reviewer` agent** | A read-only usability reviewer. It reports each finding with a rule id, `file:line`, what the user experiences, the fix, and whether it belongs in this screen or in your shared components. |
 | **`ux-review` command** | Runs the reviewer on a screen, a folder, or your current changes. |
 
-## Where to get it
-
-UXPolish has been submitted to the Claude plugin directory and will appear there once its review is complete.
-
 ## Use
 
 - **While building:** just work as usual. When a task touches UI (a form, a list, a dialog, a checkout, button text),
@@ -30,8 +26,8 @@ UXPolish has been submitted to the Claude plugin directory and will appear there
 - **To see why a rule exists:** look up its id (for example `SAF-01`) in the matching chapter under
   `skills/ux-guidelines/references/`.
 
-Tip: in a new project, first tell Claude which design system or component library you use, so it knows which fixes
-belong in shared components.
+It works best when Claude knows which design system or component library the project uses, so it can tell which
+fixes belong in shared components.
 
 Example prompts:
 
