@@ -2,7 +2,7 @@
 
 Part of the ux-guidelines skill · rule prefix `PRC` · each rule's Research line says how well published research backs it.
 
-This chapter covers how a screen gets designed and checked rather than how it looks: what to design first, which paths and content to test before shipping, where a behaviour is specified, how small the visual system stays, and how design disputes are settled. No external research check was run for these rules, so each Research line reads not checked unless a related rule in another chapter was checked; note also that De9MvlHICXh is a re-upload of De9M0L1IPYo, cited in several rules here as one source, not as corroboration.
+This chapter covers how a screen gets designed and checked rather than how it looks: what to design first, which paths and content to test before shipping, where a behaviour is specified, how small the visual system stays, and how design disputes are settled. No external research check was run for these rules, so each Research line reads not checked unless a related rule in another chapter was checked.
 
 ## Rules
 
