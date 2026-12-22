@@ -2,7 +2,7 @@
 
 Part of the ux-guidelines skill · rule prefix `PRC` · each rule's Research line says how well published research backs it.
 
-This chapter covers how a screen gets designed and checked rather than how it looks: what to design first, which paths and content to test before shipping, where a behaviour is specified, how small the visual system stays, and how design disputes are settled. No external research check was run for these rules, so each Research line reads not checked unless a related rule in another chapter was checked; note also that De9MvlHICXh is a re-upload of De9M0L1IPYo, cited in several rules here as one source, not as corroboration.
+This chapter covers how a screen gets designed and checked rather than how it looks: what to design first, which paths and content to test before shipping, where a behaviour is specified, how small the visual system stays, and how design disputes are settled. No external research check was run for these rules, so each Research line reads not checked unless a related rule in another chapter was checked.
 
 ## Rules
 
@@ -30,7 +30,7 @@ This chapter covers how a screen gets designed and checked rather than how it lo
 
 ### PRC-03 · Specify loading-state timing next to the state - see FBK-03
 
-- Write loading timing (show-after delay, minimum display time, what stays visible meanwhile) as explicit values beside the loading state in the spec or the shared component, so developers do not guess; the values and their reasoning are FBK-03's. Evidence: @uxy.app · DfCaEa9IFmG - an annotation card pinned to the loading frame, marked ready for development, carries the timing values; they are not attributed to a study.
+- Write loading timing (show-after delay, minimum display time, what stays visible meanwhile) as explicit values beside the loading state in the spec or the shared component, so developers do not guess; the values and their reasoning are FBK-03's. 
 
 <a id="prc-04"></a>
 

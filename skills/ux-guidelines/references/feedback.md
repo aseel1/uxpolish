@@ -17,7 +17,7 @@ This chapter covers how a product tells people that something worked, is still w
   - Make the API that creates or changes a record return what the message needs (the assigned number, the final amount). If it returns nothing, fix the backend rather than fall back to generic text.
   - Give the shared notification or dialog component parameters, so each action passes its identifier and amount instead of each screen building strings.
   - Write one complete sentence per record type and verb in each locale. In gendered languages such as Hebrew and Arabic the verb agrees with the noun, so never compose a generic `{entity} + verb` template.
-  - Format money with a locale-aware currency formatter (for example `Intl.NumberFormat`), never by concatenating a symbol to a fixed-decimal number.
+  - Format money with a locale-aware currency formatter (for example the platform number formatter (Intl NumberFormat)), never by concatenating a symbol to a fixed-decimal number.
   - In RTL locales, wrap a composite identifier (year/number, a code with a hyphen or slash) in Unicode isolates (U+2068 ... U+2069), or in a `<bdi>` element where the message allows markup. A currency value from a locale formatter already carries its own direction marks (NUM-08).
   - A delete reports a delete; it never shows a generic saved message.
 - **How to check:** In code, the success call in each approve, cancel, archive and delete handler uses a message whose verb matches the handler; messages for records with an assigned number interpolate it; amounts reach the message through the currency formatter; every new message exists in every locale. In the running UI, perform each action and read the message: it names what ran and which record.
@@ -77,7 +77,7 @@ This chapter covers how a product tells people that something worked, is still w
 - **Rule:** After the final commit of a multi-step flow (checkout, booking, sign-up, a document wizard), show a completion state: a dedicated success screen, or a dialog that stays until the user dismisses it. It:
   - names what was created: the reference number, and the amount, date or time window where they matter;
   - says what happens next;
-  - offers the likely follow-ups with one clear primary (track the order, print, create another, open the record, back to the list, resume the task that was interrupted) and a way to keep a record (print, download, email, add to calendar).
+  - offers the likely follow-ups with one clear primary (track the order, print, create another, open the record, back to the list, resume the task that was interrupted) and a way to keep a record (print, save a copy, email, add to calendar).
 
   A follow-up started from there confirms again with its concrete result. Optional extras are offered only after success, reuse what was already entered, ask for at most one field, and always have a plain way to decline. Never navigate away while the success message is still opening.
 - **Research:** Supported
@@ -188,7 +188,7 @@ This chapter covers how a product tells people that something worked, is still w
 - **Research:** Supported
 - **Exceptions:** None stated. A card with a real person's photo suits consumer service; in an internal tool, a team or process name and a time are enough.
 - **How to apply:**
-  - Write the confirmation for deferred work with three facts: the owner (a person, team or process), a realistic time (reply time, shipping window, ready in about n minutes), and where the result will appear (email, notifications, a downloads page, the order page).
+  - Write the confirmation for deferred work with three facts: the owner (a person, team or process), a realistic time (reply time, shipping window, ready in about n minutes), and where the result will appear (email, notifications, a files page, the order page).
   - For long jobs (exports, imports, batch runs, report builds), offer background processing with percent done and a clear completion notice that links to the result.
   - Notify whoever must act on an inbound request immediately, with the request's details and a direct way to respond.
 - **How to check:** Judgement. In the running UI, submit each deferred operation and read the confirmation for owner, time and location; check that the completion notice links to the result.

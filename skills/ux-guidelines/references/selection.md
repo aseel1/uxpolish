@@ -42,7 +42,7 @@ This chapter covers how a user picks a value: whether the options are visible (r
 
 - **Rule:** Use radio buttons when exactly one option can hold, and checkboxes only when each option can be on or off independently. Never present an either/or choice as checkboxes. Use a single checkbox for one on/off option only when its label makes both states clear; otherwise offer two labelled radios.
 - **Research:** Supported
-- **Exceptions:** An exclusive none-of-these item in a checkbox group may untick its siblings (GOV.UK's sanctioned exclusive behaviour; research, not a source).
+- **Exceptions:** An exclusive none-of-these item in a checkbox group may untick its siblings (GOV UK's sanctioned exclusive behaviour; research, not a source).
 - **How to apply:** Model the data first: a field that holds one value is edited through one radio group (few options) or one picker (many); a boolean or a set of independent flags uses checkboxes. Do not build mutually exclusive checkboxes with code that unticks the others.
 - **How to check:** No single-valued field is written by more than one checkbox, and no checkbox handler clears its siblings except for a none-of-these item.
 
@@ -72,7 +72,7 @@ This chapter covers how a user picks a value: whether the options are visible (r
 
 - **Rule:** When the option labels alone do not make the difference clear, give each option a short plain-language line, or the figure that sets it apart (a price, an amount, a duration, a count), so the user can compare before choosing.
 - **Research:** Partial
-- **Exceptions:** Short, self-evident labels (yes / no, income / expense) need no hint. A figure does not require a card: Df28H6_oVAe replaces bordered option boxes with flat rows for three short labels while keeping the price difference on each row.
+- **Exceptions:** Short, self-evident labels (yes / no, income / expense) need no hint. A figure does not require a card: one example replaces bordered option boxes with flat rows for three short labels while keeping the price difference on each row.
 - **How to apply:** Give the radio and option-card components an optional per-option description line linked with aria-describedby, so screens do not build their own cards. Format money and numbers through the locale's formatter, never by concatenating a currency symbol, and bidi-isolate figures inside RTL option text (WRD-10).
 - **How to check:** A user can compare the options without opening anything; each hint is announced with its option. Mostly judgement.
 

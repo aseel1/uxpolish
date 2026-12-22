@@ -155,7 +155,7 @@ This chapter covers how a product asks before it destroys or reverses something 
   - Apple says not to alert for common, undoable destructive actions, and to alert for uncommon irreversible ones. NN/g says to go to great lengths to provide undo. GNOME and David Platt (MSDN, 2005) agree.
   - Where undo fails: once data is committed externally, undo is no longer possible. That is why committed server deletes without recovery and money reversals keep their confirmation.
   - Accessibility: an undo notice must be announced to screen readers (WCAG 4.1.3 Status Messages, AA) and meet 2.2.1 Timing Adjustable (A; see SAF-10). Without that, a vanishing undo bar is less accessible than the confirmation it replaces.
-- **Exceptions:** A server delete with no soft delete or deferred commit, and every reversal of a committed money record, keep their confirmation (SAF-05). DfDJqHvoKIy's undo and confirmation lessons come from the same source and agree: reversibility decides.
+- **Exceptions:** A server delete with no soft delete or deferred commit, and every reversal of a committed money record, keep their confirmation (SAF-05). The undo and confirmation lessons come from the same source and agree: reversibility decides.
 - **How to apply:**
   - Make server deletes recoverable where the domain allows it (soft delete, a trash or archive with restore), so undo becomes possible.
   - Implement the snackbar once, in the shared notification component, with its timing and announcement rules built in.

@@ -150,7 +150,7 @@ This chapter covers how people find their way to a screen, a record or an action
 
 ### NAV-15 · Paged content shows its position - see DAT-05, FLW-01, SRF-01
 
-Cross-reference only: list position and total belong to DAT-05, step position in a flow to FLW-01, and "nothing moves on its own" to SRF-01 (evidence: @levilayernn · DfpABTMtCL6, a swipeable gallery with a 1 / 4 counter that works because the user starts the movement).
+Cross-reference only: list position and total belong to DAT-05, step position in a flow to FLW-01, and "nothing moves on its own" to SRF-01 (a swipeable gallery with a 1 / 4 counter that works because the user starts the movement).
 
 <a id="nav-16"></a>
 
