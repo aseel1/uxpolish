@@ -7,7 +7,7 @@ description: "Research-backed UX and UI rules for designing, building and review
 
 What a screen should show, say and do. Most rules were checked against research (Nielsen Norman Group, Baymard,
 WCAG 2.2, GOV.UK, Apple, Material), a few are marked not checked, and all are written to be framework-neutral. The id after a rule (for example
-[ACT-05][ACT]) links to its reference chapter: the reasoning, the research verdict with sources, the exceptions, and
+[ACT-05][ACT]) links to its reference chapter: the reasoning, the research verdict, the exceptions, and
 how to check it.
 
 ## Precedence — this skill comes last

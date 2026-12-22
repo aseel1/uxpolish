@@ -10,7 +10,7 @@ This chapter covers how a product asks before it destroys or reverses something 
 
 - **Rule:** When a confirmation is needed, the title names the action and its object (cancel order 4839, delete this invoice), not a generic question such as are you sure. Cut the body to the consequence that changes the decision and state it with the real figure: a fee, an amount, how many items are affected. When the action is irreversible, say plainly that it cannot be undone and what is lost.
 - **Why:** A generic title leaves people asking what they are confirming. Long hedged paragraphs get skipped, so the one figure that matters has to survive a glance. Friction is justified only when recovery is impossible, and then the user must know exactly what will be lost.
-- **Research:** Supported - [NN/g: Confirmation Dialogs Can Prevent User Errors (If Not Overused)][r1], [Apple HIG: Alerts][r2], [W3C: Understanding SC 3.3.4 Error Prevention (Legal, Financial, Data)][r3]. NN/g: be specific about the consequence and name what is affected; a generic are-you-sure question is not enough.
+- **Research:** Supported
 - **Exceptions:** None stated.
 - **How to apply:**
   - Give the shared confirmation component parameters for both the title and the message, so a title can carry the record's number. Do not build the string on each screen.
@@ -25,7 +25,7 @@ This chapter covers how a product asks before it destroys or reverses something 
 
 - **Rule:** Label each dialog button by its outcome, verb plus object (delete file / keep file, cancel order / keep order), rather than OK, Yes or No. Prefer a specific verb on the confirm button. When the action being confirmed is itself a cancellation, the dismiss button must not carry the same word as the action.
 - **Why:** Outcome labels can be answered without re-reading the title. When the dismiss button and the action share a word, users cannot tell whether the button closes the dialog or cancels the thing, so they hesitate or pick wrong. This is sharper in languages where one word covers both meanings: in Hebrew, ביטול means both cancel the dialog and the cancellation itself.
-- **Research:** Partial - [NN/g: Confirmation Dialogs Can Prevent User Errors][r1], [Microsoft: Windows UX checklist](https://learn.microsoft.com/en-us/windows/win32/uxguide/top-violations), [Apple HIG: Alerts][r2].
+- **Research:** Partial
   - Strongly supported: outcome labels. NN/g (delete file / keep file), Apple (avoid OK; use a specific verb) and Fluent UI agree.
   - Split: the dismiss button. Microsoft says to rename Cancel when it is unclear what is being cancelled; Apple says to always title the dismiss button Cancel and let the specific confirm label carry the meaning. So never-the-action-word-on-dismiss is Microsoft's and NN/g's view, not a universal rule. Most of the fix comes from a specific verb on the confirm button.
   - No authoritative source covers the Hebrew double meaning; that point is an observation.
@@ -41,7 +41,7 @@ This chapter covers how a product asks before it destroys or reverses something 
 
 - **Rule:** When leaving a surface would lose edits, ask, and label the choices explicitly: discard the changes, save (where saving is possible) and keep editing. A close X alone does not say what happens to the edits. Ask only when something has actually changed.
 - **Why:** An X or a bare close is ambiguous about the fate of the edits, so the user cannot predict the outcome.
-- **Research:** Supported - [NN/g: Cancel vs. Close][r4], [Apple HIG: Action sheets][r5], [Cloudscape: Unsaved changes](https://cloudscape.design/patterns/general/unsaved-changes/).
+- **Research:** Supported
   - The X is ambiguous: NN/g (Harley, 2019) recommends explicit text-labelled buttons and asking, before the view closes, whether to apply or discard.
   - Explicit choices: Apple offers delete draft / save draft / cancel when an edit is cancelled.
   - Ask only when needed: Cloudscape prompts only when unsaved changes exist.
@@ -61,7 +61,7 @@ This chapter covers how a product asks before it destroys or reverses something 
 
 - **Rule:** In a row menu, overflow menu or toolbar dropdown, set the destructive item (delete, cancel order, revert, refund) apart from routine actions, with a divider or its own group, and mark it as dangerous by more than colour: a clear verb label and an icon, plus the danger colour. Put it last in a menu of actions. Last applies to menus, not to a confirmation sheet shown after the action. When a destructive icon sits next to a harmless one, separate them or protect the destructive one (an inference; MOB-04 refers here).
 - **Why:** Position and marking make the risk visible and put physical distance between it and routine taps, so a slip between neighbours does not destroy data.
-- **Research:** Partial - [NN/g: Proximity of Consequential Options](https://www.nngroup.com/articles/proximity-consequential-options/), [GitHub Primer: ActionList guidelines](https://primer.style/product/components/action-list/guidelines), [Apple HIG: Action sheets][r5].
+- **Research:** Partial
   - Supported, set apart and marked: NN/g (Laubheimer, 2021) recommends space, making the option slightly harder to hit, and redundant cues of colour, icon and text.
   - Supported for menus, last: Primer places danger items at the end of an action list.
   - Counter-evidence: Apple puts destructive buttons at the top of an action sheet, so last is scoped to menus.
@@ -79,10 +79,10 @@ This chapter covers how a product asks before it destroys or reverses something 
 - **Why:**
   - Repeated confirmations train people to click through without reading; by the third time the text is ignored, so the dialogs that matter stop working.
   - Each extra screen in one flow is friction against the user's stated intent.
-- **Research:** Supported - [NN/g: Confirmation Dialogs Can Prevent User Errors][r1], [Anderson et al., CHI 2015: How Polymorphic Warnings Reduce Habituation in the Brain](https://scholarsarchive.byu.edu/facpub/9306), [Insurance Journal: FTC sues Amazon (2023 complaint)](https://www.insurancejournal.com/news/national/2023/06/21/726807.htm).
+- **Research:** Supported
   - Overuse: NN/g says not to confirm routine actions, because overuse makes people stop paying attention; Apple says to use alerts sparingly.
   - Habituation: fMRI studies show that repeated warnings quickly lose attention (CHI 2015; JMIS 2016). The third repeat is a dramatisation, not a measured threshold.
-  - The FTC record differs from popular retellings: the June 2023 complaint described a four-page, six-click, fifteen-option flow, so four pages, not six screens. The settlement of 25 September 2025 was $2.5B: a $1B civil penalty plus up to $1.5B in refunds, with no admission of wrongdoing ([eMarketer](https://www.emarketer.com/content/amazon-ftc-prime-settlement-2-5-billion)).
+  - The FTC record differs from popular retellings: the June 2023 complaint described a four-page, six-click, fifteen-option flow, so four pages, not six screens. The settlement of 25 September 2025 was $2.5B: a $1B civil penalty plus up to $1.5B in refunds, with no admission of wrongdoing.
   - WCAG 3.3.4 says it does not intend a confirmation for every save or simple edit.
 - **Exceptions:** A pre-check that refuses the action (a warning, then stop) is not a second confirmation. When a reason must be recorded, collect it inside the one confirmation, not in a second dialog.
 - **How to apply:**
@@ -95,10 +95,10 @@ This chapter covers how a product asks before it destroys or reverses something 
 
 - **Rule:** Give every panel, wizard, dialog, popup and offer a real labelled button for leaving or declining, not only a small corner X. Keep it reachable in one step from anywhere in the flow, and name it neutrally for what it does. When leaving is what the user came to do (cancelling a subscription), the exit gets the same size and style as staying, and the option the user came for is never styled as the weakest element. The wording of the decline is covered by WRD-01.
 - **Why:** An easy way out is part of an honest request. Asymmetric flows, one tap in and many clicks out, trap users and erode trust. Guilt-tripping decline labels feel manipulative; a neutral label keeps trust.
-- **Research:** Supported - [NN/g: User Control and Freedom][r6], [NN/g: Cancel vs. Close][r4], [W3C ARIA APG: Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+- **Research:** Supported
   - NN/g calls for a clearly marked emergency exit with text labels rather than an X. Guilt-tripping decline labels are confirmshaming (Mathur et al., CSCW 2019).
   - The six clicks and fifteen options match the FTC's 2023 complaint.
-  - The legal claim is dated: the FTC's general click-to-cancel rule was vacated by the Eighth Circuit on 8 July 2025 ([Fenwick](https://www.fenwick.com/insights/publications/eighth-circuit-vacates-ftcs-click-to-cancel-rule)). Consumer-subscription cases still carry risk (see SAF-07 for the Amazon settlement), but an internal tool has to stand on the usability argument alone.
+  - The legal claim is dated: the FTC's general click-to-cancel rule was vacated by the Eighth Circuit on 8 July 2025. Consumer-subscription cases still carry risk (see SAF-07 for the Amazon settlement), but an internal tool has to stand on the usability argument alone.
   - WCAG 2.1.2 No Keyboard Trap (A) applies; the APG expects Escape to close the dialog and focus to return to the trigger.
 - **Exceptions:** Strong wording and the danger colour belong where data really is lost, and there, naming exactly what is lost is the honest form (SAF-01). How much visual weight a decline of an offer gets is unsettled.
 - **How to apply:**
@@ -112,8 +112,8 @@ This chapter covers how a product asks before it destroys or reverses something 
 
 - **Rule:** Place the action that reverses a record (cancel an order or subscription, refund, reverse a payment, return items) where the record itself is acted on, as plainly as the action that created it, not buried in another screen. Give it its permission check and the safeguards of SAF-01, SAF-04 and SAF-05. An unfinished reversal is covered by STA-03.
 - **Why:** Applying it to record reversals is an extension.
-- **Research:** Partial - [NN/g: User Control and Freedom][r6], [W3C: Understanding SC 3.3.4][r3], [Deceptive Patterns: cancellation dark patterns](https://www.deceptive.design/articles/dark-patterns-in-subscription-service-cancellation-processes).
-  - Supported in general: users need a visible way back (NN/g); hidden reversal paths are obstruction and erode trust. The 2025 FTC settlement requires cancellation similar to enrollment ([The Register](https://www.theregister.com/2025/09/25/amazon_will_refund_15b_to/)). WCAG 3.3.4 accepts reversible as one safeguard.
+- **Research:** Partial
+  - Supported in general: users need a visible way back (NN/g); hidden reversal paths are obstruction and erode trust. The 2025 FTC settlement requires cancellation similar to enrollment. WCAG 3.3.4 accepts reversible as one safeguard.
   - What does not carry over: the symmetry argument comes from consumer subscriptions, where the exit is hidden on purpose. In an audit-logged finance tool, a reversal one step from creation can raise the risk of slips, so findability must come with the safeguards above.
   - No study of enterprise record reversal was found, so the placement advice is extrapolation.
 - **Exceptions:** Permission still applies; follow the product-wide policy for actions a user is not allowed to take (STA-06).
@@ -127,7 +127,7 @@ This chapter covers how a product asks before it destroys or reverses something 
 
 - **Rule:** Before a destructive or irreversible action on several records, make the scope unambiguous and repeat the exact number of affected records in the confirmation. That number is the records the server will actually touch, not the visible page.
 - **Why:** Users must know what a bulk delete or change will hit before they commit, especially when the list loads lazily and the selection may extend past what is visible.
-- **Research:** Partial - [PatternFly: Bulk selection](https://www.patternfly.org/patterns/bulk-selection/), [HashiCorp Helios: Table multi-select](https://hds-website-4-3-0.vercel.app/patterns/table-multi-select), [Cloudscape: Delete with simple confirmation](https://cloudscape.design/patterns/resource-management/delete/delete-with-simple-confirmation/).
+- **Research:** Partial
   - Design-system consensus: PatternFly counts the selection across all pages; Helios requires an extra confirmation for destructive bulk actions; Cloudscape uses a plural title and identifiers but sets no count rule.
   - No study tests repeating the count; NN/g's bulk-actions guidance covers select-all and undo but was not found to require a count in the dialog.
   - WCAG 3.3.4 (AA) applies to bulk financial or data changes.
@@ -144,10 +144,10 @@ This chapter covers how a product asks before it destroys or reverses something 
 
 - **Rule:** For a reversible action (delete to trash, archive, remove a line from an unsaved draft, move an item out of a list), do it at once and offer an undo instead of asking first. Keep the up-front question for what cannot be taken back. A non-blocking snackbar or toast with Undo is a valid surface when it is announced as a status message, meets SAF-10's timing criteria (prefer no timer; if timed, visible remaining time and WCAG 2.2.1), and is never used for errors, results the user must read, or warnings (SRF-01). Say where the item went (moved to trash, archived) so the user knows how to get it back.
 - **Why:** A confirmation interrupts every time, while an undo costs nothing unless it is needed. Recovery protects better than a warning nobody reads.
-- **Research:** Supported - [Apple HIG: Alerts][r2], [NN/g: Confirmation Dialogs Can Prevent User Errors][r1], [GNOME HIG: Forgive the User](https://mbkma.github.io/gnome-2-hig-book/principles-forgiveness.html).
+- **Research:** Supported
   - Apple says not to alert for common, undoable destructive actions, and to alert for uncommon irreversible ones. NN/g says to go to great lengths to provide undo. GNOME and David Platt (MSDN, 2005) agree.
   - Where undo fails: once data is committed externally, undo is no longer possible. That is why committed server deletes without recovery and money reversals keep their confirmation.
-  - Accessibility: an undo notice must be announced to screen readers ([WCAG 4.1.3 Status Messages, AA](https://www.w3.org/WAI/WCAG22/Understanding/status-messages)) and meet 2.2.1 Timing Adjustable (A; see SAF-10). Without that, a vanishing undo bar is less accessible than the confirmation it replaces.
+  - Accessibility: an undo notice must be announced to screen readers (WCAG 4.1.3 Status Messages, AA) and meet 2.2.1 Timing Adjustable (A; see SAF-10). Without that, a vanishing undo bar is less accessible than the confirmation it replaces.
 - **Exceptions:** A server delete with no soft delete or deferred commit, and every reversal of a committed money record, keep their confirmation (SAF-05). Undo and confirmation agree here: reversibility decides.
 - **How to apply:**
   - Make server deletes recoverable where the domain allows it (soft delete, a trash or archive with restore), so undo becomes possible.
@@ -163,7 +163,7 @@ This chapter covers how a product asks before it destroys or reverses something 
   - A partial restore makes the user redo work.
   - Without knowing the time limit, the user cannot tell how long recovery is possible.
   - People often notice a mistake just after committing, so a short hold can turn a final action into a recoverable one.
-- **Research:** Partial - [W3C: Understanding SC 2.2.1 Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html), [Flutter: SnackBar with action no longer auto-dismisses](https://docs.flutter.dev/release/breaking-changes/snackbar-with-action-behavior-update), [MacRumors: Gmail Undo Send](https://www.macrumors.com/how-to/undo-send-email-gmail).
+- **Research:** Partial
   - The hold is how Gmail works: Undo Send delays the send. Its default is 5 s, with options of 5, 10, 20 or 30 s, so a 2-3 s hold is shorter than any Gmail setting.
   - The countdown is contested: WCAG 2.2.1 (A) requires a time limit to be removable, adjustable to at least 10 times the default, or extendable after a warning of at least 20 seconds. A 4-10 s self-dismissing undo bar fails this even with a ring. Material 3 / Flutter stopped auto-dismissing snackbars that have an action.
   - Restore-everything is common sense, but no source states it.
@@ -176,9 +176,3 @@ This chapter covers how a product asks before it destroys or reverses something 
   - Where a commit is held, keep it pending for at least as long as the undo is visible.
 - **How to check:** In code, the snackbar with an action does not auto-dismiss (or can be extended), and the restore path reinserts at the original index. In the running UI, remove an item with attachments from the middle of a list and undo: everything returns in place and totals update; wait past the undo and confirm the item can still be restored another way.
 
-[r1]: https://www.nngroup.com/articles/confirmation-dialog/
-[r2]: https://developer.apple.com/design/human-interface-guidelines/alerts
-[r3]: https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data
-[r4]: https://www.nngroup.com/articles/cancel-vs-close/
-[r5]: https://developer.apple.com/design/human-interface-guidelines/action-sheets
-[r6]: https://www.nngroup.com/articles/user-control-and-freedom/
