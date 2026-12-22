@@ -2,13 +2,12 @@
   "name": "uxpolish",
   "displayName": "UXPolish",
   "description": "Research-checked UX and UI rules for building, reviewing and polishing web and mobile screens and online shops: product choices, cart totals, delivery and checkout, forms, navigation, keyboard access, contrast, RTL and mobile. Includes a read-only reviewer and a scoped polish action that never invents prices, reviews or shipping claims.",
-  "version": "1.3.5",
+  "version": "1.3.6",
   "author": {
     "name": "Aseel Shaheen"
   },
   "homepage": "https://github.com/aseel1/uxpolish",
   "repository": "https://github.com/aseel1/uxpolish",
-  "privacyPolicyUrl": "https://github.com/aseel1/uxpolish#privacy-and-what-it-runs",
   "license": "MIT",
   "keywords": [
     "ux",
