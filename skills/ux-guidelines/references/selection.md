@@ -42,7 +42,7 @@ This chapter covers how a user picks a value: whether the options are visible (r
 
 - **Rule:** Use radio buttons when exactly one option can hold, and checkboxes only when each option can be on or off independently. Never present an either/or choice as checkboxes. Use a single checkbox for one on/off option only when its label makes both states clear; otherwise offer two labelled radios.
 - **Research:** Supported
-- **Exceptions:** An exclusive none-of-these item in a checkbox group may untick its siblings (GOV.UK's sanctioned exclusive behaviour; research, not a source).
+- **Exceptions:** An exclusive none-of-these item in a checkbox group may untick its siblings (GOV UK's sanctioned exclusive behaviour; research, not a source).
 - **How to apply:** Model the data first: a field that holds one value is edited through one radio group (few options) or one picker (many); a boolean or a set of independent flags uses checkboxes. Do not build mutually exclusive checkboxes with code that unticks the others.
 - **How to check:** No single-valued field is written by more than one checkbox, and no checkbox handler clears its siblings except for a none-of-these item.
 

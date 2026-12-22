@@ -41,33 +41,31 @@ Keep brand tokens and working controls. Group media, price and primary action. I
 
 Use authorized mocks at 390×844, 360×800 and 1366×900. Choose alternate colour and size by name. Wait for media, verify currentSrc or fill, stock, price, confirmation, cart and checkout. Switch back and check independent lines. Check overflow (scrollWidth vs clientWidth, both edges and clipped children, 1 px tolerance) before, during and after errors. Fix the source, never mask it. Check guide vs last size, overlays, duplicate nav, keyboard and pointer by observable effects. Recheck fixes.
 
-<!-- GENERATED SECTION RANGES -->
 ## Section locations
 
-Use Read on references/<file> with both numeric arguments. Confirm the heading before citing.
+Read the chapter file of that name in the references folder with both numeric arguments (offset, then limit). Confirm the heading before citing.
 
-```text
-ID file offset limit evidence · topic
-COM-23 commerce.md 222 6 practice · Reconcile contradictory commercial presentation
-COM-21 commerce.md 204 6 practice · Require a verified basis for each commercial claim
-COM-01 commerce.md 11 7 supported · Show the all-in price first; never reveal a mandatory fee late
-COM-31 commerce.md 294 6 practice · Verify offers, terms and separate consent choices
-COM-28 commerce.md 267 6 practice · Carry a verified delivery price through to payment
-COM-32 commerce.md 303 6 practice · Preserve tax authority while repairing proven fee omissions
-COM-24 commerce.md 231 6 practice · Distinguish a frontend restriction from a genuine dependency
-COM-12 commerce.md 121 7 supported · Let people buy as guests; offer an account after the order
-COM-25 commerce.md 240 6 practice · Check page identity and real control outcomes
-COM-27 commerce.md 258 6 practice · Preserve access to existing destinations and actions
-COM-20 commerce.md 195 6 practice · Synchronize product media with selected options and confirmed lines
-SEL-09 selection.md 91 7 supported · Show an unavailable option in place, marked, rather than removing it
-COM-09 commerce.md 91 7 contested · Confirm an add in place; keep upsell rows out of the confirmation
-COM-16 commerce.md 159 6 practice · Explain stock and quantity limits and restore rejected edits
-COM-17 commerce.md 168 6 practice · Protect totals during recalculation
-SEL-10 selection.md 101 7 supported · Never pre-tick a consent or acknowledgement checkbox
-COM-30 commerce.md 285 6 practice · Confirm only the outcome the transaction proves
-COM-22 commerce.md 213 6 practice · Match instructions and recovery messages to actual behavior
-COM-18 commerce.md 177 6 practice · Separate a decline from an unresolved payment
-SAF-09 safety.md 151 14 supported · For a reversible action, act at once and offer undo instead of asking
-COM-26 commerce.md 249 6 practice · Complete and verify every requested journey surface
-COM-29 commerce.md 276 6 practice · Check responsive form states and report verification limits
-```
+Columns: ID, chapter, offset, limit, research verdict, topic.
+
+- COM-23 commerce 222 6 practice · Reconcile contradictory commercial presentation
+- COM-21 commerce 204 6 practice · Require a verified basis for each commercial claim
+- COM-01 commerce 11 7 supported · Show the all-in price first; never reveal a mandatory fee late
+- COM-31 commerce 294 6 practice · Verify offers, terms and separate consent choices
+- COM-28 commerce 267 6 practice · Carry a verified delivery price through to payment
+- COM-32 commerce 303 6 practice · Preserve tax authority while repairing proven fee omissions
+- COM-24 commerce 231 6 practice · Distinguish a frontend restriction from a genuine dependency
+- COM-12 commerce 121 7 supported · Let people buy as guests; offer an account after the order
+- COM-25 commerce 240 6 practice · Check page identity and real control outcomes
+- COM-27 commerce 258 6 practice · Preserve access to existing destinations and actions
+- COM-20 commerce 195 6 practice · Synchronize product media with selected options and confirmed lines
+- SEL-09 selection 91 7 supported · Show an unavailable option in place, marked, rather than removing it
+- COM-09 commerce 91 7 contested · Confirm an add in place; keep upsell rows out of the confirmation
+- COM-16 commerce 159 6 practice · Explain stock and quantity limits and restore rejected edits
+- COM-17 commerce 168 6 practice · Protect totals during recalculation
+- SEL-10 selection 101 7 supported · Never pre-tick a consent or acknowledgement checkbox
+- COM-30 commerce 285 6 practice · Confirm only the outcome the transaction proves
+- COM-22 commerce 213 6 practice · Match instructions and recovery messages to actual behavior
+- COM-18 commerce 177 6 practice · Separate a decline from an unresolved payment
+- SAF-09 safety 151 14 supported · For a reversible action, act at once and offer undo instead of asking
+- COM-26 commerce 249 6 practice · Complete and verify every requested journey surface
+- COM-29 commerce 276 6 practice · Check responsive form states and report verification limits

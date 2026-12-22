@@ -60,7 +60,7 @@ This chapter covers when a field is checked, where and how an error shows, how i
 
 ### VAL-06 · Say what is wrong, what to do, and where
 
-- **Rule:** Word an error as an instruction: what is wrong, what to do and where to do it (*Enter an email address in the format name@example.com*, *Choose a size*), rather than a bare verdict such as Invalid, Wrong or a generic Required. Mention what is already fine only when that helps the user find the problem.
+- **Rule:** Word an error as an instruction: what is wrong, what to do and where to do it (*Enter an email address in the format name, then an at sign, then the domain*, *Choose a size*), rather than a bare verdict such as Invalid, Wrong or a generic Required. Mention what is already fine only when that helps the user find the problem.
 - **Research:** Supported
 - **Exceptions:** none stated.
 - **How to apply:** Replace the component library's default validation messages, which are usually generic verdicts, once at the design-system level with instruction-style text for each rule type, and let field-specific messages name the field. In gendered languages use a neutral form; in Hebrew, יש ל plus an infinitive addresses everyone (WRD-02). Keep each message to one sentence so translations still fit the space. For a problem fixed elsewhere, name the screen or setting where the fix lives.

@@ -26,9 +26,9 @@ Preserve tax basis. Include verified local delivery exactly once through submit.
 
 ## Bounded lookup
 
-Base: this skill's own folder, or the folder you were given. Read [storefront.md](storefront.md) once for commerce or [interface.md](interface.md) for other UI. Skip trivial lookups. Start with one relevant range. Add only for decisions, exceptions or citations. Reuse context, combine adjacent ranges. No automatic second audit or subagent for edits.
+Base: this skill's own folder, or the folder you were given. Read the storefront digest once for commerce, or the interface digest for other UI (both in this skill's folder). Skip trivial lookups. Start with one relevant range. Add only for decisions, exceptions or citations. Reuse context, combine adjacent ranges. No automatic second audit or subagent for edits.
 
-Use digest ranges or targeted Grep of [sections.md](sections.md) by ID or topic word. Read references/<file> with numeric **offset and limit** or bounded heading Grep. Confirm heading and exceptions before citing. Never load whole chapters or the full sections list by default. Respect denials, report gaps and omit unverified citations.
+Use digest ranges or targeted Grep of the sections map in this skill's folder, by ID or topic word. Read the named chapter file in the references folder with numeric **offset and limit** or bounded heading Grep. Confirm heading and exceptions before citing. Never load whole chapters or the full sections list by default. Respect denials, report gaps and omit unverified citations.
 
 ## Required final report
 
