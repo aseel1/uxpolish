@@ -108,7 +108,7 @@ This chapter covers stores, booking and subscription products: product imagery, 
 ### COM-12 · Guest checkout by default
 
 - **Rule:** Do not put an account wall in front of a purchase or a booking. Make continuing as a guest the primary path and signing in a secondary one, ask only for what the order needs (FRM-06), and offer to create an account after the order, prefilled from it. Say plainly that no account is needed, and state in one line what signing in gives.
-- **Why:** A detour before the task turns into abandonment: forgotten credentials, duplicate accounts and password-reset detours lose people who came to finish one purchase.
+- **Why:** A detour before the task turns into abandonment: forgotten passwords, duplicate accounts and password-reset detours lose people who came to finish one purchase.
 - **Research:** Supported for guest checkout (FLW-05 rates the wider no-unneeded-gate rule partial)
 - **Exceptions:** Products where the account is the service, purchases that legally require identity checks (inference), and NN/g's highly personal services (COM-06).
 - **How to apply:** Collect only what fulfilment needs (an e-mail for the receipt, the delivery address); keep the guest order so a post-order sign-up can attach it; keep sign-in one tap away for returning customers. Give the guest path the primary style (ACT-10) and the reassurance line beside it (WRD-08).

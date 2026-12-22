@@ -15,7 +15,7 @@ how to check it.
 Use it **together with** the project's own rules, not instead of them. When a rule here disagrees with a higher rung,
 the higher rung wins:
 
-1. The project's instructions (`CLAUDE.md`, `AGENTS.md`, its own skills) and its lint, hook and test rules.
+1. The project's own instructions and skills, and its lint and test rules.
 2. Its design system or component library: what the shared components already do (dialogs, buttons, tables,
    toasts, form fields) is decided there.
 3. An approved design or mockup, and the product's established wording and flows. A departure needs the owner's OK.
@@ -252,7 +252,7 @@ the higher rung wins:
 - **Prefer** walking every gate's unhappy path (wrong input, refusal, recovery, leaving halfway), clicking through the
   whole flow with realistic data and one slow and one failing request, and building a repeated block once as a shared
   component instead of a copy per screen. [PRC-02][PRC] [PRC-06][PRC] [PRC-04][PRC]
-- To review a screen, use the `ux-reviewer` agent or the `/ux-review` command.
+- To review a screen, use the `ux-reviewer` agent or the `ux-review` command.
 
 [ACT]: references/actions.md
 [FRM]: references/forms.md
