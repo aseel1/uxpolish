@@ -1,7 +1,5 @@
 # UXPolish
 
-![UXPolish: research-checked UX rules for Claude Code, with an example review of a checkout screen](assets/banner.png)
-
 **Research-checked UX and UI rules for Claude Code.** UXPolish makes Claude build screens that real users can finish:
 clear buttons, honest totals, forms that don't punish mistakes, loading and empty states that make sense, and safe
 confirmations. It also gives you a reviewer that reads your code and lists what a user would stumble on, with the
