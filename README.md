@@ -12,19 +12,21 @@ want the result to feel polished, not just work.
 
 | Part | What it does |
 | --- | --- |
-| **UX guidelines skill** | About 240 rules Claude follows while it builds or edits UI: button hierarchy and labels, busy and disabled states, loading, empty and error states, success feedback and undo, forms and validation, confirmations and destructive actions, lists, tables, cards, prices and totals, checkout and multi-step flows, navigation and search, colour and contrast, spacing, motion, microcopy, right-to-left (RTL) languages, touch targets and mobile. It loads automatically when a task is about UI. |
-| **19 reference chapters** | Each rule's reasoning, a research verdict (checked against NN/g, Baymard, WCAG 2.2, GOV.UK, Apple, Material…), its exceptions, and how to check it. |
-| **`ux-reviewer` agent** | A read-only usability reviewer. It reports each finding with a rule id, `file:line`, what the user experiences, the fix, and whether it belongs in this screen or in your shared components. |
-| **`ux-review` command** | Runs the reviewer on a screen, a folder, or your current changes. |
+| **UX guidelines skill** | 259 rules Claude follows while it builds or edits UI: button hierarchy and labels, busy and disabled states, loading, empty and error states, forms and validation, confirmations and destructive actions, lists, tables and cards, prices and totals, product options, cart, delivery and checkout, navigation and search, colour and contrast, spacing, motion, microcopy, right-to-left (RTL) languages, touch targets and mobile. It loads automatically when a task is about UI. |
+| **19 reference chapters** | Each rule, its research verdict (checked against NN/g, Baymard, WCAG 2.2, GOV.UK, Apple, Material…), its exceptions, how to apply it and how to check it. |
+| **`ux-review` command** | A read-only review of a screen, a component, a buying flow or your current changes, using the `ux-reviewer` agent. It reports each finding with a rule id, `file:line`, what the user experiences, the fix and who should decide. |
+| **`ux-polish` command** | Improves an existing component or shop at the level you pick: `light`, `balanced` (the default) or `redesign`. It keeps your brand and never invents prices, taxes, stock, reviews, shipping or payment outcomes. |
 
 ## Use
 
 - **While building:** just work as usual. When a task touches UI (a form, a list, a dialog, a checkout, button text),
   Claude loads the rules and follows them.
-- **To review a screen:** use the `ux-review` command with a folder or screen name after it, or with nothing after
-  it to review the files you changed. You can also ask: "use the ux-reviewer agent on the settings page".
-- **To see why a rule exists:** look up its id (for example `SAF-01`) in the matching chapter under
-  `skills/ux-guidelines/references/`.
+- **To review:** use the `ux-review` command with a folder, screen or flow after it, or with nothing after it to
+  review the files you changed. It never edits anything.
+- **To polish:** use the `ux-polish` command, for example with `light` and the product page, or `redesign` and the
+  checkout. Every level keeps working controls, navigation and the facts of your shop.
+- **Every review and polish ends with a short report:** what was verified, which screens were covered, what was kept
+  or lost, and how the amount to pay was checked.
 
 It works best when Claude knows which design system or component library the project uses, so it can tell which
 fixes belong in shared components.
@@ -33,7 +35,7 @@ Example prompts:
 
 - "Build a checkout page for this cart."
 - "Review the signup form for usability problems."
-- "Our delete button has no confirmation. Fix it the right way."
+- "Polish the product page, balanced."
 - "Check this dashboard for contrast and empty states."
 
 ## Your project's rules come first
@@ -51,8 +53,9 @@ exactly which part is supported.
 
 ## Privacy and what it runs
 
-UXPolish is plain text: one skill, one agent and one command, all Markdown. It runs no programs and makes no network
-calls. It sends nothing anywhere. The reviewer agent only reads and searches your files; it never changes them.
+UXPolish is plain text: three skills and one agent, all Markdown. It bundles no programs and makes no network calls. It
+sends nothing anywhere. The review command and the reviewer agent only read and search your files; they never change
+them. The polish command edits files only within the task you give it, and never commits, deploys or adds dependencies.
 
 ## Feedback
 
