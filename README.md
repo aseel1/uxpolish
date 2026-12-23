@@ -13,7 +13,7 @@ want the result to feel polished, not just work.
 | Part | What it does |
 | --- | --- |
 | **UX guidelines skill** | 259 rules Claude follows while it builds or edits UI: button hierarchy and labels, busy and disabled states, loading, empty and error states, forms and validation, confirmations and destructive actions, lists, tables and cards, prices and totals, product options, cart, delivery and checkout, navigation and search, colour and contrast, spacing, motion, microcopy, right-to-left (RTL) languages, touch targets and mobile. It loads automatically when a task is about UI. |
-| **19 reference chapters** | Each rule, its research verdict (checked against NN/g, Baymard, WCAG 2.2, GOV.UK, Apple, Material…), its exceptions, how to apply it and how to check it. |
+| **19 reference chapters** | Each rule, its research verdict (checked against NN/g, Baymard, WCAG 2.2, GOV UK, Apple, Material…), its exceptions, how to apply it and how to check it. |
 | **`ux-review` command** | A read-only review of a screen, a component, a buying flow or your current changes, using the `ux-reviewer` agent. It reports each finding with a rule id, `file:line`, what the user experiences, the fix and who should decide. |
 | **`ux-polish` command** | Improves an existing component or shop at the level you pick: `light`, `balanced` (the default) or `redesign`. It keeps your brand and never invents prices, taxes, stock, reviews, shipping or payment outcomes. |
 
@@ -46,7 +46,7 @@ are suggestions, not defects.
 
 ## How the rules were checked
 
-Most rules were checked against primary research (NN/g, Baymard, WCAG, GOV.UK, Apple, Material…) and against a real
+Most rules were checked against primary research (NN/g, Baymard, WCAG, GOV UK, Apple, Material…) and against a real
 production codebase. Not every rule is equally proven, and a few (mostly design-process advice) are marked
 `not checked` or `no source`. Each rule's **Research** line says how well it holds: `partial` or `contested` names
 exactly which part is supported.
@@ -59,8 +59,8 @@ them. The polish command edits files only within the task you give it, and never
 
 ## Feedback
 
-Found a rule that's wrong or missing? [Open an issue](https://github.com/aseel1/uxpolish/issues).
+Found a rule that's wrong or missing? Open an issue in the GitHub repository.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See the LICENSE file.
