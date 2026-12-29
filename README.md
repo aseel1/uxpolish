@@ -16,6 +16,7 @@ want the result to feel polished, not just work.
 | **19 reference chapters** | Each rule, its research verdict (checked against NN/g, Baymard, WCAG 2.2, GOV UK, Apple, Material…), its exceptions, how to apply it and how to check it. |
 | **`ux-review` command** | A read-only review of a screen, a component, a buying flow or your current changes, using the `ux-reviewer` agent. It reports each finding with a rule id, `file:line`, what the user experiences, the fix and who should decide. |
 | **`ux-polish` command** | Improves an existing component or shop at the level you pick: `light`, `balanced` (the default) or `redesign`. It keeps your brand and never invents prices, taxes, stock, reviews, shipping or payment outcomes. |
+| **`checkout-ux` command** | Reviews or improves only the cart and checkout: guest checkout, delivery choice, the order total, payment errors and the confirmation. It reviews unless you ask it to improve. |
 
 ## Use
 
@@ -53,9 +54,10 @@ exactly which part is supported.
 
 ## Privacy and what it runs
 
-UXPolish is plain text: three skills and one agent, all Markdown. It bundles no programs and makes no network calls. It
+UXPolish is plain text: four skills and one agent, all Markdown. It bundles no programs and makes no network calls. It
 sends nothing anywhere. The review command and the reviewer agent only read and search your files; they never change
-them. The polish command edits files only within the task you give it, and never commits, deploys or adds dependencies.
+them. The polish command, and the checkout command when you ask it to improve, edit files only within the task you give
+them, and never commit, deploy or add dependencies.
 
 ## Feedback
 
