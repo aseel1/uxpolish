@@ -1,5 +1,24 @@
 # Storefront decisions
 
+For screens where someone buys something. Everything here stays out of other interface work.
+
+## Journey
+
+Map the requested surfaces to paths first, even untouched files. Follow the whole journey unless scope is narrower.
+
+- [ ] Entry, navigation, overlays, search
+- [ ] Product, media, variants, stock, size guide, wishlist
+- [ ] Add feedback, cart, quantity, removal, totals
+- [ ] Identity, delivery, payment, validation, retry, confirmation
+
+Compare destinations before and after. Repair navigation on desktop and mobile. Never strip menus. Fix feasible issues across all rows before cosmetics. Continue around blockers.
+
+## Protect storefront facts
+
+**Verified** needs owner, approved terms, config, data or service evidence. **Derived** requires verified inputs and scope. **Requires owner decision** covers missing or conflicting authority. Never invent price, tax, stock, shipping, discounts, reviews, returns, consent, security or payment outcomes. Preserve qualifications. Suppress unsupported offers. Cite both conflicting file:line sources, impact, safe fix and decision.
+
+Preserve tax basis. Include verified local delivery exactly once through submit. Respect server quotes. Unknown rates mean “Price not listed”. Block unresolved charges. Keep terms reachable and opt-ins separate. Require confirmed outcomes and genuine references. Fix frontend-only gates, respect dependencies. Sync mapped variant image and SKU lines. Never tint photos.
+
 ## Reconcile claims (COM-23, COM-21, COM-01, COM-31)
 
 Check terms, data, UI, tests, API and hidden copy. Cite both conflicting sources. Fix misleading presentation now. Keep qualifications. Separate new inventions, retained unsupported claims and false success.
@@ -40,6 +59,17 @@ Trace guards and consumers. An unseen backend proves nothing.
 Keep brand tokens and working controls. Group media, price and primary action. Inspect specificity, RTL, focus, contrast, radio and checkbox errors, wrapping and mobile summary before submit. Without runtime trace CSS statically and report limits.
 
 Use authorized mocks at 390×844, 360×800 and 1366×900. Choose alternate colour and size by name. Wait for media, verify currentSrc or fill, stock, price, confirmation, cart and checkout. Switch back and check independent lines. Check overflow (scrollWidth vs clientWidth, both edges and clipped children, 1 px tolerance) before, during and after errors. Fix the source, never mask it. Check guide vs last size, overlays, duplicate nav, keyboard and pointer by observable effects. Recheck fixes.
+
+## Report
+
+For a change limited to one part of one shop screen, say in a few sentences what changed, what was checked and whether the payable amount is affected. For a cart, checkout or wider journey, use these four English headings unless requested otherwise, even when blocked. Put content after a colon or directly below each heading.
+
+- Verification: Static only — rendered checks skipped (reason and pending scenarios). For actual runs start with Rendered or Partially rendered, then widths in px, actions, results and skips. Separate supplied screenshots.
+- Coverage: Markdown table with surface first, path, status (fixed / checked unchanged / blocked / owner decision), evidence and test status. Reviews give findings and remedies. Full shop requires separate Product, Cart, Checkout and Recovery rows. Unfinished rows mean incomplete.
+- Capabilities: retained, repaired or lost destinations and actions, with reasons.
+- Payable: authority, tax basis, delivery, before/after totals, submission and blockers.
+
+No real orders. Without browser or shell continue statically.
 
 ## Section locations
 
