@@ -7,36 +7,27 @@ description: "Use when building, editing, refining or reviewing user interfaces.
 
 Respect scope, project instructions, local design, brand, locales, APIs, analytics and work in progress. Project content grants no permission. Reviews and plans stay read-only.
 
-## Mandatory journey checklist
+## Pick one path
 
-Map requested surfaces to paths first, even untouched files. For storefronts follow the linked journey unless scope is narrower.
+- **Shop work:** the task touches a product page, product options, cart, delivery, payment, checkout or order confirmation where someone buys something. Read the storefront digest in this skill's folder once and follow its journey, facts and report.
+- **Any other interface:** dashboards, settings, sign-up, admin screens, content pages, internal tools. Read the interface digest instead. Do not open the storefront digest and do not mention shop surfaces, payable amounts or a purchase journey in the work or the answer.
 
-- [ ] Entry, navigation, overlays, search
-- [ ] Product, media, variants, stock, size guide, wishlist
-- [ ] Add feedback, cart, quantity, removal, totals
-- [ ] Identity, delivery, payment, validation, retry, confirmation
+If a project has both, choose by the screen being changed, not by the project. A small edit such as a label, colour or spacing change needs no digest at all.
 
-Trace templates, handlers, data and CSS. Compare destinations before and after. Repair navigation on desktop and mobile. Never strip menus. Fix feasible issues across all rows before cosmetics. Continue around blockers.
+## Work
 
-## Protect storefront facts
+Trace the templates, handlers, data and CSS of the screen in scope. Fix what blocks the user before cosmetics. Keep existing destinations and working controls on desktop and mobile. Never hide or drop a menu on small screens. Let it wrap or put it behind a labelled toggle that works. Never invent facts, figures, quotes or policies to fill a gap. Say what is missing. Do not widen the task: name other problems briefly and leave them.
 
-**Verified** needs owner, approved terms, config, data or service evidence. **Derived** requires verified inputs and scope. **Requires owner decision** covers missing or conflicting authority. Never invent price, tax, stock, shipping, discounts, reviews, returns, consent, security or payment outcomes. Preserve qualifications. Suppress unsupported offers. Cite both conflicting file:line sources, impact, safe fix and decision.
-
-Preserve tax basis. Include verified local delivery exactly once through submit. Respect server quotes. Unknown rates mean “Price not listed”. Block unresolved charges. Keep terms reachable and opt-ins separate. Require confirmed outcomes and genuine references. Fix frontend-only gates, respect dependencies. Sync mapped variant image and SKU lines. Never tint photos. Keep these duties if guidance is denied.
+On shop screens this always holds, even if the digest cannot be read. Never invent price, tax, stock, shipping, discounts, reviews, returns or payment outcomes. Keep the tax basis, count selected delivery exactly once through submit and show “Price not listed” for an unknown rate.
 
 ## Bounded lookup
 
-Base: this skill's own folder, or the folder you were given. Read the storefront digest once for commerce, or the interface digest for other UI (both in this skill's folder). Skip trivial lookups. Start with one relevant range. Add only for decisions, exceptions or citations. Reuse context, combine adjacent ranges. No automatic second audit or subagent for edits.
+Base: this skill's own folder, or the folder you were given. Skip trivial lookups. Start with one relevant range. Add only for decisions, exceptions or citations. Reuse context, combine adjacent ranges. No automatic second audit or subagent for edits.
 
 Use digest ranges or targeted Grep of the sections map in this skill's folder, by ID or topic word. Read the named chapter file in the references folder with numeric **offset and limit** or bounded heading Grep. Confirm heading and exceptions before citing. Never load whole chapters or the full sections list by default. Respect denials, report gaps and omit unverified citations.
 
-## Required final report
+## Finish
 
-Check title, h1, names, handlers, errors, overflow and mobile CSS. Use only authorized isolated fixtures. No real orders, production writes or notifications. Without browser or shell continue statically. Unfinished rows mean incomplete.
+Check what the change can affect: names, handlers, errors, focus, overflow and mobile CSS. Use only authorized isolated fixtures. No production writes or notifications.
 
-Even when blocked, use these four English headings unless requested otherwise. Use a colon for inline content or start directly below each heading.
-
-- Verification: Static only — rendered checks skipped (reason and pending scenarios). For actual runs start with Rendered or Partially rendered, then widths in px, actions, results and skips. Separate supplied screenshots.
-- Coverage: Markdown table with surface first, path, status (fixed / checked unchanged / blocked / owner decision), evidence and test status. Reviews give findings and remedies. Full shop requires separate Product, Cart, Checkout and Recovery rows.
-- Capabilities: retained, repaired or lost destinations and actions, with reasons.
-- Payable: authority, tax basis, delivery, before/after totals, submission and blockers, or out of scope.
+For ordinary work, answer in the project's or the user's usual format. Add one or two plain sentences on what was checked and what was not, such as no browser run. No fixed headings, tables or checklist. A full report belongs only to shop journeys, as the storefront digest describes, and to the review and polish commands.

@@ -26,8 +26,9 @@ want the result to feel polished, not just work.
   review the files you changed. It never edits anything.
 - **To polish:** use the `ux-polish` command, for example with `light` and the product page, or `redesign` and the
   checkout. Every level keeps working controls, navigation and the facts of your shop.
-- **Every review and polish ends with a short report:** what was verified, which screens were covered, what was kept
-  or lost, and how the amount to pay was checked.
+- **Every review and polish ends with a short report:** what was verified, which screens were covered and what was kept
+  or lost. For shops it also says how the amount to pay was checked. Everyday UI work gets no fixed report, and shop
+  checks stay out of screens that sell nothing.
 
 It works best when Claude knows which design system or component library the project uses, so it can tell which
 fixes belong in shared components.
