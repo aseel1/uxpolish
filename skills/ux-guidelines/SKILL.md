@@ -16,7 +16,7 @@ If a project has both, choose by the screen being changed, not by the project. A
 
 ## Work
 
-Trace the templates, handlers, data and CSS of the screen in scope. Fix what blocks the user before cosmetics. Keep existing destinations and working controls on desktop and mobile. Never invent facts, figures, quotes or policies to fill a gap. Say what is missing. Do not widen the task: name other problems briefly and leave them.
+Trace the templates, handlers, data and CSS of the screen in scope. Fix what blocks the user before cosmetics. Keep existing destinations and working controls on desktop and mobile. Never hide or drop a menu on small screens. Let it wrap or put it behind a labelled toggle that works. Never invent facts, figures, quotes or policies to fill a gap. Say what is missing. Do not widen the task: name other problems briefly and leave them.
 
 On shop screens this always holds, even if the digest cannot be read. Never invent price, tax, stock, shipping, discounts, reviews, returns or payment outcomes. Keep the tax basis, count selected delivery exactly once through submit and show “Price not listed” for an unknown rate.
 
